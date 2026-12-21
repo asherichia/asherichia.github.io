@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr Ash Otter - FAQ</title>
+  <meta name="description" content="Honest answers to common LinkedIn messages about referrals, quick chats, and CVs.">
+  <link rel="preload" as="image" href="assets/team/profile_poke.jpg">
+  <link rel="icon" type="image/png" href="assets/ui/virus-cursor.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="assets/js/microbe-animation.js"></script>
+  <style>
+    :root {
+      --c-blue:  #4a7ba7;
+      --c-green: #5f8d5b;
+      --c-amber: #b0863c;
+      --c-pink:  #b06079;
+      --c-teal:  #3f8b87;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Roboto Mono', monospace;
+      background: #f5f5f5;
+      color: #333;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .background-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .nav-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 12px 20px;
+      background: transparent;
+      border-bottom: none;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .home-btn, .nav-link {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #333;
+      color: #333;
+      padding: 7px 14px;
+      text-decoration: none;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .home-btn i { margin-right: 7px; }
+    .home-btn:hover, .nav-link:hover { background: rgba(240, 240, 240, 0.95); transform: translateY(-1px); }
+    .nav-link.active { background: #333; color: #f5f5f5; font-weight: 700; }
+
+    .layout {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 96px 20px 40px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      align-content: start;
+    }
+
+    .panel {
+      background: rgba(252, 252, 252, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid #333;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .rail {
+      position: sticky;
+      top: 82px;
+      align-self: start;
+      padding: 22px;
+      max-height: calc(100vh - 102px);
+      overflow-y: auto;
+    }
+
+    .rail img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center 25%;
+      border: 1px solid #333;
+      display: block;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .rail img:hover { content: url('assets/team/profile_poke.jpg'); }
+    @media (hover: none) { .rail img:active { content: url('assets/team/profile_poke.jpg'); } }
+
+    .rail h1 { font-size: 22px; line-height: 1.25; margin-bottom: 4px; }
+    .rail .role { font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 14px; }
+    .rail .role strong { color: #333; font-weight: 700; }
+
+    .rail-section {
+      border-top: 1px solid #ddd;
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .rail .subtitle { font-size: 12px; color: #666; line-height: 1.5; margin-bottom: 0; }
+
+    .toc {
+      border-top: 1px solid #ddd;
+      padding-top: 14px;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toc-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #888;
+      margin-bottom: 4px;
+    }
+
+    .toc a {
+      font-size: 12.5px;
+      color: #444;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-left: 3px solid transparent;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .toc a:hover {
+      color: #111;
+      background: rgba(255, 255, 255, 0.7);
+      border-left-color: var(--tint, var(--c-teal));
+    }
+
+    .rail-note {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #ddd;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #666;
+    }
+
+    .rail-note a, .tldr-box a, .lead a {
+      color: var(--c-blue);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(74, 123, 167, 0.4);
+    }
+
+    .rail-note a:hover, .tldr-box a:hover, .lead a:hover { border-bottom-color: var(--c-blue); }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .section-card { padding: 28px; scroll-margin-top: 84px; }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--tint, var(--c-teal));
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .section-card h2 { font-size: 20px; line-height: 1.3; color: #111; margin-bottom: 12px; }
+    .lead { font-size: 13.5px; line-height: 1.72; color: #444; margin-bottom: 14px; }
+    .lead:last-child { margin-bottom: 0; }
+
+    .tldr-box {
+      padding: 16px 18px;
+      border: 1px solid var(--c-amber);
+      border-left: 4px solid var(--c-amber);
+      background: rgba(176, 134, 60, 0.08);
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #333;
+    }
+
+    .tldr-box ul { margin-top: 8px; padding-left: 18px; display: grid; gap: 6px; }
+
+    .disclaimer {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #666;
+      font-style: italic;
+      line-height: 1.55;
+    }
+
+    .updated-badge {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 11px;
+      color: #666;
+      padding: 3px 8px;
+      border: 1px solid #ccc;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .qa-list { display: grid; gap: 12px; margin-top: 16px; }
+
+    .qa-item {
+      padding: 16px 18px;
+      border: 1px solid #d5d5d5;
+      border-left: 3px solid var(--tint, var(--c-blue));
+      background: rgba(255, 255, 255, 0.62);
+      transition: transform 0.2s ease;
+    }
+
+    .qa-item:hover { transform: translateY(-1px); }
+    .qa-item h3 { font-size: 14.5px; line-height: 1.4; color: #111; margin-bottom: 8px; }
+    .qa-item p { font-size: 13px; line-height: 1.68; color: #4a4a4a; margin-bottom: 8px; }
+    .qa-item p:last-child { margin-bottom: 0; }
+
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+    .cta-btn {
+      padding: 9px 16px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #333;
+      border-left: 3px solid var(--tint, var(--c-blue));
+      color: #111;
+      text-decoration: none;
+      font-size: 12.5px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .cta-btn:hover { transform: translateY(-1px); background: #efefef; }
+
+    .modern-footer {
+      position: relative;
+      z-index: 20;
+      padding: 1rem 0;
+      background-color: #222;
+      margin-top: 40px;
+    }
+
+    .footer-social-container { display: flex; justify-content: center; align-items: center; gap: 1rem; }
+
+    .footer-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      color: white;
+      font-size: 1.2rem;
+      background-color: rgba(255, 255, 255, 0.4);
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .footer-icon:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+    .footer-icon:nth-child(1):hover { color: #1DA1F2; }
+    .footer-icon:nth-child(2):hover { color: #0285FF; }
+    .footer-icon:nth-child(3):hover { color: #0077B5; }
+    .footer-icon:nth-child(4):hover { color: #4285F4; }
+    .footer-icon:nth-child(5):hover { color: #333333; }
+    .footer-icon:nth-child(6):hover { color: #D44638; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; padding: 76px 16px 30px; }
+      .rail { position: static; max-height: none; overflow: visible; }
+      .rail img { width: 110px; float: left; margin: 0 16px 10px 0; }
+      .rail-section, .toc { clear: both; }
+      .section-card { padding: 22px 18px; }
+      .nav-container { padding: 10px 12px; gap: 6px; }
+      .nav-links { gap: 6px; }
+      .home-btn, .nav-link { padding: 6px 10px; font-size: 12px; min-height: 34px; }
+      .footer-icon { width: 2.5rem; height: 2.5rem; font-size: 1rem; }
+      .footer-social-container { gap: 0.5rem; }
+    }
+
+    @media (max-width: 420px) {
+      .rail img { width: 96px; }
+      .home-btn .btn-label { display: none; }
+      .home-btn i { margin-right: 0; }
+      .home-btn { padding: 6px 11px; }
+    }
+  </style>
+</head>
+<body data-auto-init-microbe data-microbe-obstacles=".panel" data-microbe-food-count="28"
+      data-microbe-background-food-count="32" data-microbe-spawn-x="0.18" data-microbe-spawn-y="0.52">
+  <canvas class="background-canvas" id="canvas"></canvas>
+
+  <nav class="nav-container" aria-label="Site navigation">
+    <a href="index.html" class="home-btn" aria-label="Home"><i class="fas fa-home"></i><span class="btn-label">Home</span></a>
+    <div class="nav-links">
+      <a href="about.html" class="nav-link">About</a>
+      <a href="research-experience.html" class="nav-link">Work</a>
+      <a href="notes.html" class="nav-link">Notes</a>
+    </div>
+  </nav>
+
+  <div class="layout">
+    <aside class="panel rail">
+      <img src="assets/team/profile.jpg" alt="Dr Ash Otter">
+      <h1>Dr Ash Otter</h1>
+      <div class="role">Virologist/Microbiologist<br>AI Safety &middot; CBRNE<br><strong>Google DeepMind</strong></div>
+
+      <div class="rail-section">
+        <div class="toc-label">FAQ</div>
+        <p class="subtitle">Honest answers to the messages I get most often.</p>
+      </div>
+
+      <nav class="toc" aria-label="Page sections">
+        <div class="toc-label">On this page</div>
+        <a href="#tldr" style="--tint: var(--c-amber)">The short version</a>
+        <a href="#linkedin" style="--tint: var(--c-pink)">Referrals &amp; chats</a>
+        <a href="#where-to-look" style="--tint: var(--c-green)">Advice &amp; next reads</a>
+      </nav>
+
+      <div class="rail-note">
+        &larr; Back to <a href="notes.html">Notes</a><br>
+        &rarr; Read <a href="notes/bio-to-ai.html">Bio into AI advice</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="panel section-card" id="tldr" style="--tint: var(--c-amber)">
+        <div class="eyebrow">Before you message me</div>
+        <h2>Thanks for reaching out - will give you the honest version</h2>
+        <p class="lead">
+          I get a lot of thoughtful messages on LinkedIn from biologists, virologists, and students wanting
+          to pivot into AI or AI safety. I genuinely love that more and more people are becoming interested in
+          AI x Bio, as it is a crazy time, and that people want to make that jump.
+        </p>
+        <p class="lead">
+          At the same time, my inbox is completely inundated, and replying individually to every message has
+          stopped being realistic, and I hate that I can't reply to everyone. But rather than leaving people
+          on read, or sending copy-paste non-answers, I put everything I would normally say on one page.
+        </p>
+
+        <div class="tldr-box">
+          <strong>TL;DR:</strong>
+          <ul>
+            <li>I <strong>can't provide referrals</strong> for people I haven't directly worked with. Sorry, but have to be fair!</li>
+            <li>I <strong>can't spare 5 minutes</strong> for quick calls, coffee chats, or 1:1 career mentoring right now. I would love to, but I just can't spare the time right now.</li>
+            <li>I <strong>can't review CVs</strong> or cover letters over DM, or provide advice. See my <a href="notes/bio-to-ai.html">advice page</a> on that.</li>
+            <li>Everything useful I know about moving from microbiology / biology into AI is written down on my <a href="notes/bio-to-ai.html">advice page</a>.</li>
+          </ul>
+        </div>
+
+        <p class="disclaimer">
+          Personal note: everything here reflects my own views and general advice, not Google DeepMind's,
+          Google's, or Alphabet's policies or hiring process.
+        </p>
+        <span class="updated-badge">Last updated: December 2026</span>
+      </section>
+
+      <section class="panel section-card" id="linkedin" style="--tint: var(--c-pink)">
+        <div class="eyebrow">LinkedIn messages</div>
+        <h2>Referrals, quick chats &amp; CVs</h2>
+        <p class="lead">
+          None of this is personal - it's purely a bandwidth and fairness thing.
+        </p>
+
+        <div class="qa-list">
+          <article class="qa-item" style="--tint: var(--c-pink)">
+            <h3>"Can you refer me for a role?"</h3>
+            <p>
+              No, sorry. A referral only carries weight if I can genuinely vouch for how you work, think, and
+              deliver on real problems. Submitting referrals for people I don't know personally isn't fair to
+              anyone and defeats the purpose of a personal recommendation.
+            </p>
+            <p>
+              If you see a role open - apply. I never thought I would have got the job I did and only applied
+              on a chance I might be relevant for the specific role.
+            </p>
+          </article>
+
+          <article class="qa-item" style="--tint: var(--c-amber)">
+            <h3>"Do you have 5 minutes for a quick chat or call?"</h3>
+            <p>
+              Right now - I would love to spend 5 mins talking to each and all of you. I love hearing all your
+              backgrounds, your work, and your thoughts on the space of AI x Bio right now. I hope this
+              changes soon and I can indeed spend some time with you chatting through this crazy time we are
+              living in over a coffee or a beer. I routinely put on Twitter when I am in specific cities /
+              countries too, so do keep an eye out!
+            </p>
+          </article>
+
+          <article class="qa-item" style="--tint: var(--c-blue)">
+            <h3>"Could you glance over my CV or application?"</h3>
+            <p>
+              No - my advice has been the same pre / post GDM: just tailor your CV, write your skills so others
+              understand them without all your own personal context needed. A LinkedIn profile / website /
+              Twitter goes a long way too. Also adding less text to CVs is better; blocks of text are hard to
+              read. Also consider writing your CV in HTML / Markdown / LaTeX to give it a different look and
+              feel as well.
+            </p>
+          </article>
+
+          <article class="qa-item" style="--tint: var(--c-teal)">
+            <h3>"When is it still worth messaging me?"</h3>
+            <p>
+              If you have a specific, concrete collaboration, speaking invitation, bug report on one of my
+              public tools, or an actual question about a piece of published work, feel free to send a short
+              note with the details up front - email is usually better than LinkedIn for that.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel section-card" id="where-to-look" style="--tint: var(--c-green)">
+        <div class="eyebrow">Next reads</div>
+        <h2>Advice on moving from biology into AI</h2>
+        <p class="lead">
+          I split my actual advice on getting into AI x Bio (and organisations worth looking at beyond the
+          big frontier labs) onto its own page so it's easier to link and keep updated.
+        </p>
+
+        <div class="cta-row">
+          <a href="notes/bio-to-ai.html" class="cta-btn" style="--tint: var(--c-green)">Moving from bio into AI &rarr;</a>
+          <a href="about.html" class="cta-btn" style="--tint: var(--c-blue)">About &amp; career path &rarr;</a>
+          <a href="notes.html" class="cta-btn" style="--tint: var(--c-amber)">All notes &rarr;</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="modern-footer">
+    <div class="footer-social-container">
+      <a href="https://twitter.com/asherichia" target="_blank" class="footer-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="https://bsky.app/profile/asherichia.bsky.social" target="_blank" class="footer-icon" aria-label="Bluesky"><i class="fas fa-cloud"></i></a>
+      <a href="https://www.linkedin.com/in/ashley-otter" target="_blank" class="footer-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://scholar.google.co.uk/citations?hl=en&amp;user=-ckBV9wAAAAJ" target="_blank" class="footer-icon" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+      <a href="https://github.com/asherichia" target="_blank" class="footer-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="mailto:otterad@gmail.com" class="footer-icon" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

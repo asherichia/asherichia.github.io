@@ -2,17 +2,32 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://asherichia.github.io/</loc>
-    <lastmod>2026-08-16</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>1.00</priority>
   </url>
   <url>
     <loc>https://asherichia.github.io/about.html</loc>
-    <lastmod>2026-08-16</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://asherichia.github.io/research-experience.html</loc>
-    <lastmod>2026-08-16</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://asherichia.github.io/notes.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://asherichia.github.io/notes/bio-to-ai.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://asherichia.github.io/faq.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.85</priority>
   </url>
 </urlset>

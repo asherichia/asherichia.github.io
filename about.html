@@ -67,31 +67,50 @@
       width: 100%;
       z-index: 100;
       padding: 12px 20px;
-      background: rgba(245, 245, 245, 0.85);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid #ddd;
+      background: transparent;
+      border-bottom: none;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .home-btn {
-      background: rgba(255, 255, 255, 0.95);
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .home-btn, .nav-link {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid #333;
       color: #333;
-      padding: 8px 18px;
+      padding: 7px 14px;
       text-decoration: none;
-      font-size: 14px;
-      transition: all 0.3s ease;
+      font-size: 13px;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
       display: inline-flex;
       align-items: center;
-      min-height: 40px;
+      justify-content: center;
+      min-height: 36px;
+      white-space: nowrap;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     }
 
-    .home-btn i { margin-right: 8px; }
+    .home-btn i { margin-right: 7px; }
 
-    .home-btn:hover {
+    .home-btn:hover, .nav-link:hover {
       background: rgba(240, 240, 240, 0.95);
-      transform: translateY(-2px);
+      transform: translateY(-1px);
+    }
+
+    .nav-link.active {
+      background: #333;
+      color: #f5f5f5;
+      font-weight: 700;
     }
 
     /* Two-column shell: profile rail on the left, switchable panels on the right */
@@ -456,7 +475,7 @@
     @media (max-width: 860px) {
       .layout {
         grid-template-columns: 1fr;
-        padding: 80px 16px 30px;
+        padding: 76px 16px 30px;
       }
 
       .profile { position: static; max-height: none; overflow: visible; }
@@ -468,7 +487,9 @@
         margin: 0 16px 10px 0;
       }
 
-      .nav-container { padding: 10px 16px; }
+      .nav-container { padding: 10px 12px; gap: 6px; }
+      .nav-links { gap: 6px; }
+      .home-btn, .nav-link { padding: 6px 10px; font-size: 12px; min-height: 34px; }
 
       /* Justified monospace opens ugly rivers at phone widths */
       .profile .role,
@@ -495,6 +516,9 @@
     }
     @media (max-width: 420px) {
       .profile img { width: 110px; }
+      .home-btn .btn-label { display: none; }
+      .home-btn i { margin-right: 0; }
+      .home-btn { padding: 6px 11px; }
     }
   </style>
 </head>
@@ -502,16 +526,21 @@
       data-microbe-background-food-count="30" data-microbe-spawn-x="0.2" data-microbe-spawn-y="0.5">
   <canvas class="background-canvas" id="canvas"></canvas>
 
-  <div class="nav-container">
-    <a href="index.html" class="home-btn"><i class="fas fa-home"></i> Home</a>
-  </div>
+  <nav class="nav-container" aria-label="Site navigation">
+    <a href="index.html" class="home-btn" aria-label="Home"><i class="fas fa-home"></i><span class="btn-label">Home</span></a>
+    <div class="nav-links">
+      <a href="about.html" class="nav-link active" aria-current="page">About</a>
+      <a href="research-experience.html" class="nav-link">Work</a>
+      <a href="notes.html" class="nav-link">Notes</a>
+    </div>
+  </nav>
 
   <div class="layout">
     <!-- Profile rail -->
     <aside class="panel profile">
       <img src="assets/team/profile.jpg" alt="Dr Ash Otter">
       <h1>Dr Ash Otter</h1>
-      <div class="role">Virologist/Microbiologist<br>AI Safety &middot; CBRNe<br><strong>Google DeepMind</strong></div>
+      <div class="role">Virologist/Microbiologist<br>AI Safety &middot; CBRNE<br><strong>Google DeepMind</strong></div>
       <p class="tldr"><b>TL;DR</b> &mdash; making AI safe on microbiology topics.</p>
       <ul class="facts">
         <!-- All rows use the wide format. Swap, reorder or delete freely;
@@ -520,7 +549,7 @@
           <i class="fas fa-location-dot"></i><b>London, UK</b><span>Based</span>
         </li>
         <li class="wide" style="--tint: var(--c-green)">
-          <i class="fas fa-shield-halved"></i><b>AI safety, CBRNe</b><span>Now</span>
+          <i class="fas fa-shield-halved"></i><b>AI safety, CBRNE</b><span>Now</span>
         </li>
         <li class="wide" style="--tint: var(--c-teal)">
           <i class="fas fa-flask"></i><b>UKHSA Porton Down</b><span>Previously</span>
@@ -547,7 +576,7 @@
       <section class="panel tabpanel" id="p-bio" role="tabpanel" aria-labelledby="tab-bio">
         <p class="panel-intro">
           I'm a virologist and microbiologist working on <b>AI safety</b> at <b>Google DeepMind</b>, within the
-          <b>CBRNe team</b>. My job is mitigating AI-associated biological risks.
+          <b>CBRNE team</b>. My job is mitigating AI-associated biological risks.
         </p>
         <p class="panel-intro">
           Before that I spent nearly seven years at the <b>UK Health Security Agency</b> at Porton Down, latterly as a
@@ -558,6 +587,10 @@
           Interests in all things AI, zoonoses, high-consequence pathogens, diagnostics, and technology &mdash; and all
           things microbial, not just the viruses.
         </p>
+        <p style="margin-top:20px; padding-top:14px; border-top:1px solid #e2e2e2; font-size:12px; line-height:1.6; color:#666;">
+          Messaging from LinkedIn about referrals, quick chats, or getting into AI? &rarr; Read the
+          <a href="faq.html" style="color:var(--c-blue); text-decoration:none; border-bottom:1px solid rgba(74,123,167,0.4);">FAQ page</a> first.
+        </p>
       </section>
 
       <section class="panel tabpanel" id="p-career" role="tabpanel" aria-labelledby="tab-career" hidden>
@@ -566,7 +599,7 @@
           <div>
             <h3>Virology/Microbiology Subject Matter Expert</h3>
             <div class="org">Google DeepMind</div>
-            <p>Part of the CBRNe team within Responsible Development and Innovation (ReDI), covering AI-associated
+            <p>Part of the CBRNE team within Responsible Development and Innovation (ReDI), covering AI-associated
               risks in microbiology.</p>
             <p>Biological risk assessment paired with threat modelling &mdash; evaluations, red-teaming, and
               mitigations for LLMs, AI models and agentic workflows across all Alphabet surfaces.</p>

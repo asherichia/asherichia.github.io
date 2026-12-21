@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr Ash Otter - Notes &amp; Random Thoughts</title>
+  <meta name="description" content="Short notes, half-formed thoughts, and occasional links on microbiology, AI safety, career pivots, and building things.">
+  <link rel="preload" as="image" href="assets/team/profile_poke.jpg">
+  <link rel="icon" type="image/png" href="assets/ui/virus-cursor.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="assets/js/microbe-animation.js"></script>
+  <style>
+    :root {
+      --c-blue:  #4a7ba7;
+      --c-green: #5f8d5b;
+      --c-amber: #b0863c;
+      --c-pink:  #b06079;
+      --c-teal:  #3f8b87;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Roboto Mono', monospace;
+      background: #f5f5f5;
+      color: #333;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .background-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Navigation bar */
+    .nav-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 12px 20px;
+      background: transparent;
+      border-bottom: none;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .home-btn, .nav-link {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #333;
+      color: #333;
+      padding: 7px 14px;
+      text-decoration: none;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .home-btn i { margin-right: 7px; }
+
+    .home-btn:hover, .nav-link:hover {
+      background: rgba(240, 240, 240, 0.95);
+      transform: translateY(-1px);
+    }
+
+    .nav-link.active {
+      background: #333;
+      color: #f5f5f5;
+      font-weight: 700;
+    }
+
+    /* Layout shell */
+    .layout {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 96px 20px 40px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      align-content: start;
+    }
+
+    .panel {
+      background: rgba(252, 252, 252, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid #333;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Sticky left rail */
+    .rail {
+      position: sticky;
+      top: 82px;
+      align-self: start;
+      padding: 22px;
+      max-height: calc(100vh - 102px);
+      overflow-y: auto;
+    }
+
+    .rail img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center 25%;
+      border: 1px solid #333;
+      display: block;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .rail img:hover { content: url('assets/team/profile_poke.jpg'); }
+    @media (hover: none) { .rail img:active { content: url('assets/team/profile_poke.jpg'); } }
+
+    .rail h1 {
+      font-size: 22px;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .rail .role {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .rail .role strong {
+      color: #333;
+      font-weight: 700;
+    }
+
+    .rail-section {
+      border-top: 1px solid #ddd;
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .rail-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #888;
+      margin-bottom: 6px;
+    }
+
+    .rail .subtitle {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.55;
+      margin-bottom: 0;
+    }
+
+    .filter-block {
+      border-top: 1px solid #ddd;
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .filter-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #888;
+      margin-bottom: 8px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border: 1px solid #333;
+      background: rgba(255, 255, 255, 0.85);
+      color: #333;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .filter-btn:hover { background: #e8e8e8; }
+
+    .filter-btn[aria-pressed="true"] {
+      background: #333;
+      color: #f5f5f5;
+      font-weight: 700;
+    }
+
+    .rail-note {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #ddd;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #666;
+    }
+
+    .rail-note a {
+      color: var(--c-blue);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(74, 123, 167, 0.35);
+    }
+
+    .rail-note a:hover { border-bottom-color: var(--c-blue); }
+
+    /* Notes stream */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .intro-card {
+      padding: 24px 28px;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .intro-card h2 {
+      font-size: 20px;
+      color: #111;
+      margin-bottom: 8px;
+    }
+
+    .intro-card p {
+      font-size: 13px;
+      line-height: 1.68;
+      color: #4a4a4a;
+    }
+
+    .note-card {
+      padding: 24px 28px;
+      border-left: 4px solid var(--tint, var(--c-blue));
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .note-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .note-card[hidden] { display: none; }
+
+    .note-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      color: #777;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border: 1px solid var(--tint, #999);
+      color: var(--tint, #555);
+      background: color-mix(in srgb, var(--tint, #999) 8%, rgba(255, 255, 255, 0.9));
+      letter-spacing: 0.3px;
+    }
+
+    .note-card h3 {
+      font-size: 17px;
+      line-height: 1.35;
+      color: #111;
+      margin-bottom: 10px;
+    }
+
+    .note-card p {
+      font-size: 13.2px;
+      line-height: 1.72;
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    .note-card p:last-child { margin-bottom: 0; }
+
+    .note-card a {
+      color: var(--c-blue);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(74, 123, 167, 0.4);
+    }
+
+    .note-card a:hover { border-bottom-color: var(--c-blue); }
+
+    .empty-state {
+      padding: 24px;
+      font-size: 13px;
+      color: #666;
+      text-align: center;
+    }
+
+    .empty-state[hidden] { display: none; }
+
+    /* Footer */
+    .modern-footer {
+      position: relative;
+      z-index: 20;
+      padding: 1rem 0;
+      background-color: #222;
+      margin-top: 40px;
+    }
+
+    .footer-social-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      color: white;
+      font-size: 1.2rem;
+      background-color: rgba(255, 255, 255, 0.4);
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .footer-icon:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+    .footer-icon:nth-child(1):hover { color: #1DA1F2; }
+    .footer-icon:nth-child(2):hover { color: #0285FF; }
+    .footer-icon:nth-child(3):hover { color: #0077B5; }
+    .footer-icon:nth-child(4):hover { color: #4285F4; }
+    .footer-icon:nth-child(5):hover { color: #333333; }
+    .footer-icon:nth-child(6):hover { color: #D44638; }
+
+    .note-card a.note-card-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      border-bottom: none;
+    }
+
+    .note-card a.note-card-link:hover { border-bottom: none; }
+
+    .note-card.coming-soon {
+      background: rgba(252, 252, 252, 0.65);
+      border-style: dashed;
+      border-left-style: solid;
+    }
+
+    .note-card.coming-soon:hover {
+      transform: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .note-card-link .read-more {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--tint, var(--c-blue));
+      font-weight: 700;
+    }
+
+    .note-card-link:hover .read-more {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 76px 16px 30px;
+      }
+
+      .rail {
+        position: static;
+        max-height: none;
+        overflow: visible;
+      }
+
+      .rail img {
+        width: 110px;
+        float: left;
+        margin: 0 16px 10px 0;
+      }
+
+      .rail-section, .filter-block { clear: both; }
+      .intro-card, .note-card { padding: 20px 18px; }
+      .nav-container { padding: 10px 12px; gap: 6px; }
+      .nav-links { gap: 6px; }
+      .home-btn, .nav-link { padding: 6px 10px; font-size: 12px; min-height: 34px; }
+      .footer-icon { width: 2.5rem; height: 2.5rem; font-size: 1rem; }
+      .footer-social-container { gap: 0.5rem; }
+    }
+
+    @media (max-width: 420px) {
+      .rail img { width: 96px; }
+      .home-btn .btn-label { display: none; }
+      .home-btn i { margin-right: 0; }
+      .home-btn { padding: 6px 11px; }
+    }
+  </style>
+</head>
+<body data-auto-init-microbe data-microbe-obstacles=".panel" data-microbe-food-count="28"
+      data-microbe-background-food-count="32" data-microbe-spawn-x="0.18" data-microbe-spawn-y="0.52">
+  <canvas class="background-canvas" id="canvas"></canvas>
+
+  <nav class="nav-container" aria-label="Site navigation">
+    <a href="index.html" class="home-btn" aria-label="Home"><i class="fas fa-home"></i><span class="btn-label">Home</span></a>
+    <div class="nav-links">
+      <a href="about.html" class="nav-link">About</a>
+      <a href="research-experience.html" class="nav-link">Work</a>
+      <a href="notes.html" class="nav-link active" aria-current="page">Notes</a>
+    </div>
+  </nav>
+
+  <div class="layout">
+    <aside class="panel rail">
+      <img src="assets/team/profile.jpg" alt="Dr Ash Otter">
+      <h1>Dr Ash Otter</h1>
+      <div class="role">Virologist/Microbiologist<br>AI Safety &middot; CBRNE<br><strong>Google DeepMind</strong></div>
+
+      <div class="rail-section">
+        <div class="rail-label">Notes</div>
+        <p class="subtitle">Random thoughts, short write-ups, and links to longer posts.</p>
+      </div>
+
+      <div class="filter-block">
+        <div class="filter-label">Filter by topic</div>
+        <div class="filter-row" role="group" aria-label="Filter notes by topic">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="career" aria-pressed="false">Career</button>
+          <button type="button" class="filter-btn" data-filter="bio-ai" aria-pressed="false">Bio &times; AI</button>
+          <button type="button" class="filter-btn" data-filter="random" aria-pressed="false">Random</button>
+        </div>
+      </div>
+
+      <div class="rail-note">
+        Messaging from LinkedIn about referrals, quick chats, or getting into AI?<br>
+        → Read the <a href="faq.html">FAQ page</a> first.
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="panel intro-card">
+        <h2>Notes &amp; random thoughts</h2>
+        <p>
+          Not a formal blog - it will die a certain death, and no fixed schedule, but somewhere to park some
+          short thoughts, advice, and some random links or discussions now and then!
+        </p>
+      </section>
+
+      <!-- ====================================================================
+           ADD A NEW NOTE HERE (newest at the top).
+           Copy the <article class="panel note-card" ...> block below.
+           Set --tint to any of:
+             var(--c-blue)  var(--c-green)  var(--c-amber)
+             var(--c-pink)  var(--c-teal)
+           Set data-tags to space-separated values (e.g. "career bio-ai random").
+           ==================================================================== -->
+
+      <article class="panel note-card" id="faq" data-tags="career" style="--tint: var(--c-pink)">
+        <a href="faq.html" class="note-card-link">
+          <div class="note-meta">
+            <time datetime="2026-12-21">21 Dec 2026</time>
+            <span class="tag" style="--tint: var(--c-pink)">Pinned</span>
+            <span class="tag" style="--tint: var(--c-amber)">Career</span>
+          </div>
+          <h3>FAQ</h3>
+          <p>
+            Honest answers to the LinkedIn messages I get most often - referrals, quick chats, and CVs.
+          </p>
+          <span class="read-more">Read the FAQ &rarr;</span>
+        </a>
+      </article>
+
+      <article class="panel note-card" id="bio-to-ai" data-tags="career bio-ai" style="--tint: var(--c-green)">
+        <a href="notes/bio-to-ai.html" class="note-card-link">
+          <div class="note-meta">
+            <time datetime="2026-12-21">21 Dec 2026</time>
+            <span class="tag" style="--tint: var(--c-green)">Career</span>
+            <span class="tag" style="--tint: var(--c-blue)">Bio &times; AI</span>
+          </div>
+          <h3>Moving from biology / microbiology into AI</h3>
+          <p>
+            Practical advice on automating annoying workflows, building AI literacy, leaning into what only
+            a biologist knows, and organisations beyond the biggest frontier labs.
+          </p>
+          <span class="read-more">Read note &rarr;</span>
+        </a>
+      </article>
+
+      <article class="panel note-card coming-soon" id="ai-bio-tools" data-tags="bio-ai" style="--tint: var(--c-amber)">
+        <div class="note-meta">
+          <span class="tag" style="--tint: var(--c-amber)">Coming soon</span>
+          <span class="tag" style="--tint: var(--c-blue)">Bio &times; AI</span>
+        </div>
+        <h3>Advice on AI &times; Bio tools and how to maximise their use</h3>
+        <p>
+          Drafting a practical snapshot of tools worth learning (and what not to worry about). Coming soon.
+        </p>
+      </article>
+
+      <article class="panel note-card" id="hello-notes" data-tags="random" style="--tint: var(--c-teal)">
+        <div class="note-meta">
+          <time datetime="2026-12-21">21 Dec 2026</time>
+          <span class="tag" style="--tint: var(--c-teal)">Random</span>
+        </div>
+        <h3>Starting a low-pressure notes page</h3>
+        <p>
+          I wanted a corner of this site that feels less like a CV and more like a notebook - somewhere to
+          jot down occasional thoughts about microbiology, AI safety, weird lab memories, or small coding
+          projects without turning every paragraph into a polished essay.
+        </p>
+        <p>
+          Also gave the background microbe a smoother swimming and eating animation while I was tinkering.
+          (If you haven't noticed, it chases your cursor and actually engulfs food into its phagosome now.)
+        </p>
+      </article>
+
+      <div class="panel empty-state" id="empty-state" hidden>
+        No notes under this topic yet.
+      </div>
+    </main>
+  </div>
+
+  <footer class="modern-footer">
+    <div class="footer-social-container">
+      <a href="https://twitter.com/asherichia" target="_blank" class="footer-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="https://bsky.app/profile/asherichia.bsky.social" target="_blank" class="footer-icon" aria-label="Bluesky"><i class="fas fa-cloud"></i></a>
+      <a href="https://www.linkedin.com/in/ashley-otter" target="_blank" class="footer-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://scholar.google.co.uk/citations?hl=en&amp;user=-ckBV9wAAAAJ" target="_blank" class="footer-icon" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+      <a href="https://github.com/asherichia" target="_blank" class="footer-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="mailto:otterad@gmail.com" class="footer-icon" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+    const notes = Array.from(document.querySelectorAll('.note-card'));
+    const emptyState = document.getElementById('empty-state');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        buttons.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        let visible = 0;
+        notes.forEach(note => {
+          const tags = (note.dataset.tags || '').split(/\s+/);
+          const show = filter === 'all' || tags.includes(filter);
+          note.hidden = !show;
+          if (show) visible++;
+        });
+        emptyState.hidden = visible > 0;
+      });
+    });
+  </script>
+</body>
+</html>

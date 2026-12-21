@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr Ash Otter - Moving from biology into AI</title>
+  <meta name="description" content="Honest, practical advice on moving from microbiology / biology into AI and AI safety, plus organisations beyond the biggest frontier labs.">
+  <link rel="preload" as="image" href="../assets/team/profile_poke.jpg">
+  <link rel="icon" type="image/png" href="../assets/ui/virus-cursor.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="../assets/js/microbe-animation.js"></script>
+  <style>
+    :root {
+      --c-blue:  #4a7ba7;
+      --c-green: #5f8d5b;
+      --c-amber: #b0863c;
+      --c-pink:  #b06079;
+      --c-teal:  #3f8b87;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Roboto Mono', monospace;
+      background: #f5f5f5;
+      color: #333;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .background-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .nav-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 12px 20px;
+      background: transparent;
+      border-bottom: none;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 8px; pointer-events: none; }
+
+    .home-btn, .nav-link {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #333;
+      color: #333;
+      padding: 7px 14px;
+      text-decoration: none;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .home-btn i { margin-right: 7px; }
+    .home-btn:hover, .nav-link:hover { background: rgba(240, 240, 240, 0.95); transform: translateY(-1px); }
+    .nav-link.active { background: #333; color: #f5f5f5; font-weight: 700; }
+
+    .layout {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 96px 20px 40px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      align-content: start;
+    }
+
+    .panel {
+      background: rgba(252, 252, 252, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid #333;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .rail {
+      position: sticky;
+      top: 82px;
+      align-self: start;
+      padding: 22px;
+      max-height: calc(100vh - 102px);
+      overflow-y: auto;
+    }
+
+    .rail img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center 25%;
+      border: 1px solid #333;
+      display: block;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .rail img:hover { content: url('../assets/team/profile_poke.jpg'); }
+    @media (hover: none) { .rail img:active { content: url('../assets/team/profile_poke.jpg'); } }
+
+    .rail h1 { font-size: 22px; line-height: 1.25; margin-bottom: 4px; }
+    .rail .role { font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 14px; }
+    .rail .role strong { color: #333; font-weight: 700; }
+
+    .rail-section { border-top: 1px solid #ddd; padding-top: 14px; margin-top: 14px; }
+    .toc-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.6px; color: #888; margin-bottom: 6px; }
+    .rail .subtitle { font-size: 12px; color: #666; line-height: 1.5; }
+
+    .toc {
+      border-top: 1px solid #ddd;
+      padding-top: 14px;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toc a {
+      font-size: 12.5px;
+      color: #444;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-left: 3px solid transparent;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .toc a:hover {
+      color: #111;
+      background: rgba(255, 255, 255, 0.7);
+      border-left-color: var(--tint, var(--c-green));
+    }
+
+    .rail-note {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #ddd;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #666;
+    }
+
+    .rail-note a, article a {
+      color: var(--c-blue);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(74, 123, 167, 0.4);
+    }
+
+    .rail-note a:hover, article a:hover { border-bottom-color: var(--c-blue); }
+
+    .article { padding: 32px; min-width: 0; }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      color: #777;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border: 1px solid var(--tint, #999);
+      color: var(--tint, #555);
+      background: color-mix(in srgb, var(--tint, #999) 8%, rgba(255, 255, 255, 0.9));
+      letter-spacing: 0.3px;
+    }
+
+    .article h2.post-title {
+      font-size: 24px;
+      line-height: 1.3;
+      color: #111;
+      margin-bottom: 14px;
+    }
+
+    .article p {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #444;
+      margin-bottom: 12px;
+    }
+
+    .article section {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e2e2;
+      scroll-margin-top: 88px;
+    }
+
+    .article h3 {
+      font-size: 16px;
+      color: #111;
+      margin-bottom: 10px;
+      padding-left: 11px;
+      border-left: 3px solid var(--tint, var(--c-green));
+    }
+
+    .article code {
+      font-size: 12.5px;
+      background: #ececec;
+      padding: 1px 5px;
+      border: 1px solid #d5d5d5;
+    }
+
+    .org-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 6px;
+    }
+
+    .org-chip {
+      font-size: 12px;
+      padding: 6px 11px;
+      border: 1px solid #333;
+      border-left: 3px solid var(--c-teal);
+      background: rgba(255, 255, 255, 0.9);
+      color: #111;
+      text-decoration: none;
+      border-bottom: 1px solid #333;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .org-chip:hover {
+      transform: translateY(-1px);
+      background: #efefef;
+      border-bottom-color: #333;
+    }
+
+    .disclaimer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px dashed #ccc;
+      font-size: 12px;
+      color: #666;
+      font-style: italic;
+    }
+
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+    .cta-btn {
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #333;
+      border-left: 3px solid var(--tint, var(--c-blue));
+      color: #111;
+      text-decoration: none;
+      font-size: 12.5px;
+      border-bottom: 1px solid #333;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .cta-btn:hover { transform: translateY(-1px); background: #efefef; border-bottom-color: #333; }
+
+    .modern-footer {
+      position: relative;
+      z-index: 20;
+      padding: 1rem 0;
+      background-color: #222;
+      margin-top: 40px;
+    }
+
+    .footer-social-container { display: flex; justify-content: center; align-items: center; gap: 1rem; }
+
+    .footer-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      color: white;
+      font-size: 1.2rem;
+      background-color: rgba(255, 255, 255, 0.4);
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .footer-icon:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+    .footer-icon:nth-child(1):hover { color: #1DA1F2; }
+    .footer-icon:nth-child(2):hover { color: #0285FF; }
+    .footer-icon:nth-child(3):hover { color: #0077B5; }
+    .footer-icon:nth-child(4):hover { color: #4285F4; }
+    .footer-icon:nth-child(5):hover { color: #333333; }
+    .footer-icon:nth-child(6):hover { color: #D44638; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; padding: 76px 16px 30px; }
+      .rail { position: static; max-height: none; overflow: visible; }
+      .rail img { width: 110px; float: left; margin: 0 16px 10px 0; }
+      .rail-section, .toc { clear: both; }
+      .article { padding: 22px 18px; }
+      .nav-container { padding: 10px 12px; gap: 6px; }
+      .nav-links { gap: 6px; }
+      .home-btn, .nav-link { padding: 6px 10px; font-size: 12px; min-height: 34px; }
+      .footer-icon { width: 2.5rem; height: 2.5rem; font-size: 1rem; }
+      .footer-social-container { gap: 0.5rem; }
+    }
+
+    @media (max-width: 420px) {
+      .rail img { width: 96px; }
+      .home-btn .btn-label { display: none; }
+      .home-btn i { margin-right: 0; }
+      .home-btn { padding: 6px 11px; }
+    }
+  </style>
+</head>
+<body data-auto-init-microbe data-microbe-obstacles=".panel" data-microbe-food-count="28"
+      data-microbe-background-food-count="32" data-microbe-spawn-x="0.18" data-microbe-spawn-y="0.52">
+  <canvas class="background-canvas" id="canvas"></canvas>
+
+  <nav class="nav-container" aria-label="Site navigation">
+    <a href="../index.html" class="home-btn" aria-label="Home"><i class="fas fa-home"></i><span class="btn-label">Home</span></a>
+    <div class="nav-links">
+      <a href="../about.html" class="nav-link">About</a>
+      <a href="../research-experience.html" class="nav-link">Work</a>
+      <a href="../notes.html" class="nav-link active">Notes</a>
+    </div>
+  </nav>
+
+  <div class="layout">
+    <aside class="panel rail">
+      <img src="../assets/team/profile.jpg" alt="Dr Ash Otter">
+      <h1>Dr Ash Otter</h1>
+      <div class="role">Virologist/Microbiologist<br>AI Safety &middot; CBRNE<br><strong>Google DeepMind</strong></div>
+
+      <div class="rail-section">
+        <div class="toc-label">Note</div>
+        <p class="subtitle">Moving from biology / microbiology into AI.</p>
+      </div>
+
+      <nav class="toc" aria-label="Page sections">
+        <div class="toc-label">On this page</div>
+        <a href="#automate" style="--tint: var(--c-blue)">1. Automate something annoying</a>
+        <a href="#literacy" style="--tint: var(--c-green)">2. Build AI literacy</a>
+        <a href="#domain" style="--tint: var(--c-amber)">3. Lean into biology</a>
+        <a href="#orgs" style="--tint: var(--c-teal)">4. Look wider than frontier labs</a>
+      </nav>
+
+      <div class="rail-note">
+        &larr; Back to <a href="../notes.html">Notes</a><br>
+        Messaging from LinkedIn? &rarr; <a href="../faq.html">FAQ</a>
+      </div>
+    </aside>
+
+    <article class="panel article">
+      <div class="meta-row">
+        <time datetime="2026-12-21">21 Dec 2026</time>
+        <span class="tag" style="--tint: var(--c-green)">Career</span>
+        <span class="tag" style="--tint: var(--c-blue)">Bio &times; AI</span>
+      </div>
+
+      <h2 class="post-title">Moving from biology / microbiology into AI</h2>
+      <p>
+        Here's the general advice I actually give friends when they ask about jumping from wet-lab biology,
+        public health, or academia into AI or AI safety. No fluff.
+      </p>
+
+      <section id="automate" style="--tint: var(--c-blue)">
+        <h3>1. Automate something annoying you already do</h3>
+        <p>
+          You don't need a massive bootcamp, or an entire Python course, or an AI certificate to start. Pick
+          one tedious spreadsheet, assay output, or sequence workflow in your current job and automate it in
+          Python or R, or through something like Antigravity to run pipelines. It will be ugly, but you move
+          on and make things better. Try things - things will break, but nothing you can't undo or start
+          again. Maybe don't work directly in your computer's root directory though, or ever use
+          <code>rm -rf *</code>...
+        </p>
+        <p>
+          Learning the basics of coding is useful too - what the difference is between an HTML file and
+          Markdown, how git works, or the different types of files. Just learn as you go along. Plus use AI
+          to understand things: unsure on a file type, ask and find out; want to know the difference between
+          files/scripts etc, again just ask and learn. It's all part of the build, try and learn ethos of
+          things. All of that adds up together, especially as AI agents and workflows start writing HEFTY
+          pipelines and you need to understand their end goals or what they are doing. I will eventually
+          write another note on this... eventually...
+        </p>
+      </section>
+
+      <section id="literacy" style="--tint: var(--c-green)">
+        <h3>2. Build AI literacy</h3>
+        <p>
+          Do I know how transformers work? Somewhat. Do I know roughly how model training works? Absolutely
+          yes. Do I know how to train a model on my own and all the code necessary? Absolutely not. Most of
+          the time, as I mentioned above, you just need the basics - what Python is, what an API is, how to
+          check when AI is hallucinating, how to prompt, etc. They all add up. The same for the lingo as well
+          - just start learning, it's the best way.
+        </p>
+      </section>
+
+      <section id="domain" style="--tint: var(--c-amber)">
+        <h3>3. Lean into what only a biologist knows</h3>
+        <p>
+          Everyone thinks biology is easy. We all know it's not and the complex nature of bio. Consider
+          cloning - people think it's just stitching two pieces together, but I bet you ask any biologist,
+          they never got every piece of cloning to work on the first go.
+        </p>
+        <p>
+          Build on this specific domain knowledge: think about what is hard from your personal experience,
+          and then think - how could AI approach this, is it the way I would? How could I assess a model for
+          its true capability if it thinks it's an expert?
+        </p>
+      </section>
+
+      <section id="orgs" style="--tint: var(--c-teal)">
+        <h3>4. Look wider than the biggest frontier labs</h3>
+        <p>
+          Yes, GDM / Anthropic / OpenAI / Microsoft all recruit people, but competition is fierce just
+          because of the nature of these major tech companies. Not to say you aren't great for the role, but
+          we often get &gt;100 applicants, 50% of which could all do the job, so it is very much splitting
+          hairs sometimes.
+        </p>
+        <p>
+          But it's not just the frontier labs. Consider lots of other companies, non-profits, and
+          organisations that are also doing great work - some of these are much more specific in scope and
+          may even be a better fit than some of the frontier lab roles, which are often super broad in
+          scope:
+        </p>
+        <div class="org-links">
+          <a href="https://securebio.org" target="_blank" rel="noopener" class="org-chip">SecureBio</a>
+          <a href="https://www.aisi.gov.uk" target="_blank" rel="noopener" class="org-chip">UK AISI</a>
+          <a href="https://www.nist.gov/caissi" target="_blank" rel="noopener" class="org-chip">CAISSI (US NIST)</a>
+          <a href="https://transfyr.one" target="_blank" rel="noopener" class="org-chip">Transfyr</a>
+          <a href="https://sentinelbio.org" target="_blank" rel="noopener" class="org-chip">Sentinel Bio</a>
+          <a href="https://bluedot.org" target="_blank" rel="noopener" class="org-chip">BlueDot Impact</a>
+          <a href="https://www.nti.org" target="_blank" rel="noopener" class="org-chip">NTI | bio</a>
+        </div>
+      </section>
+
+      <p class="disclaimer">
+        Personal views and general advice only - not Google DeepMind's, Google's, or Alphabet's policies or
+        hiring process.
+      </p>
+
+      <div class="cta-row">
+        <a href="../notes.html" class="cta-btn" style="--tint: var(--c-amber)">&larr; Back to Notes</a>
+        <a href="../faq.html" class="cta-btn" style="--tint: var(--c-pink)">LinkedIn FAQ &rarr;</a>
+      </div>
+    </article>
+  </div>
+
+  <footer class="modern-footer">
+    <div class="footer-social-container">
+      <a href="https://twitter.com/asherichia" target="_blank" class="footer-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="https://bsky.app/profile/asherichia.bsky.social" target="_blank" class="footer-icon" aria-label="Bluesky"><i class="fas fa-cloud"></i></a>
+      <a href="https://www.linkedin.com/in/ashley-otter" target="_blank" class="footer-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://scholar.google.co.uk/citations?hl=en&amp;user=-ckBV9wAAAAJ" target="_blank" class="footer-icon" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+      <a href="https://github.com/asherichia" target="_blank" class="footer-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="mailto:otterad@gmail.com" class="footer-icon" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

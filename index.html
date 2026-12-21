@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dr Ash Otter - Microbiologist | Google DeepMind CBRNe</title>
+  <title>Dr Ash Otter - Microbiologist | Google DeepMind CBRNE</title>
   <meta name="description" content="Microbiologist at Google DeepMind working on AI safety for microbiology risks. Experience in virology, immunology, and emerging viruses.">
-  <meta name="keywords" content="microbiology, virology, immunology, AI safety, emerging viruses, Google DeepMind, CBRNe">
+  <meta name="keywords" content="microbiology, virology, immunology, AI safety, emerging viruses, Google DeepMind, CBRNE">
   <meta name="author" content="Dr Ash Otter">
   <meta name="google-site-verification" content="-4lgZhRwmxA9kxVl32wK2AEU_RMlHaou25VWVkQAyig" />
 
@@ -15,14 +15,14 @@
   <!-- Open Graph / Social Media Meta Tags -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://asherichia.github.io/">
-  <meta property="og:title" content="Dr Ash Otter - Microbiologist | Google DeepMind CBRNe">
+  <meta property="og:title" content="Dr Ash Otter - Microbiologist | Google DeepMind CBRNE">
   <meta property="og:description" content="Microbiologist at Google DeepMind working on AI safety for microbiology risks. Experience in virology, immunology, and emerging viruses.">
   <meta property="og:site_name" content="Dr Ash Otter">
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@asherichia">
-  <meta name="twitter:title" content="Dr Ash Otter - Microbiologist | Google DeepMind CBRNe">
+  <meta name="twitter:title" content="Dr Ash Otter - Microbiologist | Google DeepMind CBRNE">
   <meta name="twitter:description" content="Microbiologist at Google DeepMind working on AI safety for microbiology risks.">
 
   <!-- Canonical URL -->
@@ -60,6 +60,7 @@
       background: #f5f5f5;
       position: relative;
       -webkit-text-size-adjust: 100%;
+      -webkit-font-smoothing: antialiased;
     }
 
     .background-canvas {
@@ -159,6 +160,7 @@
       display: flex;
       gap: 10px;
       margin-top: 20px;
+      flex-wrap: wrap;
     }
 
     .simple-btn {
@@ -172,16 +174,17 @@
       font-size: 13px;
       font-family: 'Roboto Mono', monospace;
       cursor: pointer;
-      transition: background 0.2s ease;
+      transition: background 0.2s ease, transform 0.2s ease;
     }
 
     .button-row .simple-btn:nth-child(1) { --tint: var(--c-blue); }
     .button-row .simple-btn:nth-child(2) { --tint: var(--c-green); }
-    .button-row .simple-btn:nth-child(3) { --tint: var(--c-pink); }
+    .button-row .simple-btn:nth-child(3) { --tint: var(--c-amber); }
 
     .simple-btn:hover {
       background: rgba(255, 255, 255, 0.45); /* fallback for no color-mix support */
       background: color-mix(in srgb, var(--tint, #999) 10%, transparent);
+      transform: translateY(-1px);
     }
 
 
@@ -454,11 +457,11 @@
       <div class="bio-content">
         <h1>Dr Ash Otter</h1>
         <p>Virologist / Microbiologist, mitigating AI-associated biological risks.</p>
-        <div class="bio-role">AI Safety &middot; CBRNe &middot; Google DeepMind</div>
+        <div class="bio-role">AI Safety &middot; CBRNE &middot; Google DeepMind</div>
         <div class="button-row">
           <a href="about.html" class="simple-btn">About</a>
           <a href="research-experience.html" class="simple-btn">Work</a>
-          <a href="mailto:otterad@gmail.com" class="simple-btn">Contact</a>
+          <a href="notes.html" class="simple-btn">Notes</a>
         </div>
       </div>
       <img src="assets/team/profile.jpg" alt="Dr Ash Otter" class="profile-photo">
