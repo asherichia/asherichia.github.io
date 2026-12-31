@@ -1421,6 +1421,26 @@
         this.wavePhase1 = Math.random() * Math.PI * 2;
         this.wavePhase2 = Math.random() * Math.PI * 2;
 
+        // Pre-allocated multi-break (up to 2 simultaneous) hinge-joint parting & slow-heal state
+        this.breaks = []; // sorted ascending by idx: { idx, bx, by, state, clearDwell, healRippleFired }
+        this.maxBreaks = 2;
+        this.recentClosedIdx = -1;
+        this.recentClosedCooldown = 0;
+        this.swayPhase = 0;
+        this.cellOffX = new Float64Array(40);
+        this.cellOffY = new Float64Array(40);
+        this.savedAng = new Float64Array(40);
+        this.hasSavedAng = false;
+        this.cellVelX = new Float64Array(40);
+        this.cellVelY = new Float64Array(40);
+        this.hingeX = new Float64Array(16);
+        this.hingeY = new Float64Array(16);
+        this.fragX = new Float64Array(42);
+        this.fragY = new Float64Array(42);
+        this.halfFlexSpan = 10;
+        this.fragFlankSign = 0;
+        this.curHero = null;
+
         this.updateCurve(true);
         this.populateInitialChain();
       }
@@ -1601,8 +1621,337 @@
         }
       }
 
+      heroEllipseTest(hero, wx, wy, padX, padY) {
+        const dx = wx - hero.x;
+        const dy = wy - hero.y;
+        const c = Math.cos(-hero.angle);
+        const s = Math.sin(-hero.angle);
+        const lx = dx * c - dy * s;
+        const ly = dx * s + dy * c;
+        const a = hero.rx + padX;
+        const b = hero.ry + padY;
+        const ex = lx / a;
+        const ey = ly / b;
+        return { lx, ly, a, b, ex, ey, r2: ex * ex + ey * ey };
+      }
+
+      pushPointOutOfHero(hero, px, py, pad) {
+        const hit = this.heroEllipseTest(hero, px, py, pad, pad);
+        if (hit.r2 >= 1.0) return null;
+        const safeR = Math.max(Math.sqrt(hit.r2), 0.02);
+        const targetLx = hit.lx / safeR;
+        const targetLy = hit.ly / safeR;
+        const pushLx = targetLx - hit.lx;
+        const pushLy = targetLy - hit.ly;
+        // Handle dead-center edge case by pushing laterally off the flank
+        const dlx = hit.r2 < 0.0004 ? 0 : pushLx;
+        const dly = hit.r2 < 0.0004 ? hit.b : pushLy;
+        const c = Math.cos(hero.angle);
+        const s = Math.sin(hero.angle);
+        return {
+          x: px + (dlx * c - dly * s),
+          y: py + (dlx * s + dly * c),
+        };
+      }
+
+      resetBreakOffsets() {
+        this.cellOffX.fill(0);
+        this.cellOffY.fill(0);
+        this.savedAng.fill(0);
+        this.hasSavedAng = false;
+        this.cellVelX.fill(0);
+        this.cellVelY.fill(0);
+        this.fragFlankSign = 0;
+      }
+
+      solveBrokenHalf(anchorIdx, tipIdx, step, hero, enforceHero) {
+        const cells = this.cells;
+        const layout = this.cellLayout;
+        const m = Math.abs(tipIdx - anchorIdx);
+        if (m <= 0 || m >= this.hingeX.length) return;
+
+        const padBase = 12 * HS;
+        const MAX_BEND = 0.355; // ~20.3° per joint: supple filament curve, zero 90° kinks
+        const hx = this.hingeX;
+        const hy = this.hingeY;
+
+        // joints[0] is the pinned anchor cell's inner pole (the pole facing the break)
+        const aSlot = layout[anchorIdx];
+        const aHalf = aSlot.len * 0.5;
+        hx[0] = aSlot.x + Math.cos(aSlot.angle) * aHalf * step;
+        hy[0] = aSlot.y + Math.sin(aSlot.angle) * aHalf * step;
+        const baseRefAng = step > 0 ? aSlot.angle : normalizeAngle(aSlot.angle + Math.PI);
+
+        // Seed joints[1..m] from each cell's current displaced far pole
+        for (let k = 1; k <= m; k++) {
+          const idx = anchorIdx + k * step;
+          const slot = layout[idx];
+          const half = slot.len * 0.5;
+          hx[k] = slot.x + Math.cos(slot.angle) * half * step;
+          hy[k] = slot.y + Math.sin(slot.angle) * half * step;
+        }
+
+        // 10 Gauss-Seidel passes: hero-ellipse repulsion on poles + 3 interior samples + exact length + max bend
+        for (let iter = 0; iter < 10; iter++) {
+          if (enforceHero && hero) {
+            for (let k = 1; k <= m; k++) {
+              const prevIdx = anchorIdx + (k - 1) * step;
+              const curIdx = anchorIdx + k * step;
+              const pad = Math.max(cells[prevIdx].rad, cells[curIdx].rad) + padBase;
+              let pushX = 0;
+              let pushY = 0;
+              const jp = this.pushPointOutOfHero(hero, hx[k], hy[k], pad);
+              if (jp) {
+                pushX += jp.x - hx[k];
+                pushY += jp.y - hy[k];
+              }
+              const x0 = hx[k - 1];
+              const y0 = hy[k - 1];
+              const x1 = hx[k];
+              const y1 = hy[k];
+              for (let si = 1; si <= 3; si++) {
+                const frac = si * 0.25;
+                const sx = x0 + (x1 - x0) * frac;
+                const sy = y0 + (y1 - y0) * frac;
+                const sp = this.pushPointOutOfHero(hero, sx, sy, pad);
+                if (sp) {
+                  const weight = si === 2 ? 0.9 : 0.6;
+                  pushX += (sp.x - sx) * weight;
+                  pushY += (sp.y - sy) * weight;
+                }
+              }
+              if (pushX !== 0 || pushY !== 0) {
+                // If repulsion pushes nearly parallel to the segment axis (head-on toward pinned anchor),
+                // hinge projection cancels the radial push; add a gentle perpendicular bend away from
+                // hero center so the half-chain curls smoothly around the hero's flank (zero skewer overlap).
+                const sx = hx[k] - hx[k - 1];
+                const sy = hy[k] - hy[k - 1];
+                const sLen = Math.max(Math.hypot(sx, sy), 1);
+                const nx = -sy / sLen;
+                const ny = sx / sLen;
+                const pMag = Math.hypot(pushX, pushY);
+                const perpRatio = Math.abs(pushX * nx + pushY * ny) / Math.max(pMag, 0.001);
+                if (perpRatio < 0.55) {
+                  const side = ((hx[k] - hero.x) * nx + (hy[k] - hero.y) * ny) >= 0 ? 1 : -1;
+                  const bendBoost = pMag * (0.95 - perpRatio);
+                  pushX += nx * side * bendBoost;
+                  pushY += ny * side * bendBoost;
+                }
+                hx[k] += pushX;
+                hy[k] += pushY;
+                // Propagate gently backward so the whole half-chain sweeps smoothly around hero
+                if (k >= 2) { hx[k - 1] += pushX * 0.45; hy[k - 1] += pushY * 0.45; }
+                if (k >= 3) { hx[k - 2] += pushX * 0.22; hy[k - 2] += pushY * 0.22; }
+              }
+            }
+          }
+
+          // Sequential hinge projection from pinned pole -> free tip (zero gaps, bounded bend)
+          let refAng = baseRefAng;
+          for (let k = 1; k <= m; k++) {
+            const idx = anchorIdx + k * step;
+            const segLen = layout[idx].len;
+            const dx = hx[k] - hx[k - 1];
+            const dy = hy[k] - hy[k - 1];
+            const rawAng = (dx * dx + dy * dy) > 0.0001 ? Math.atan2(dy, dx) : refAng;
+            const bend = clamp(normalizeAngle(rawAng - refAng), -MAX_BEND, MAX_BEND);
+            const segAng = refAng + bend;
+            hx[k] = hx[k - 1] + Math.cos(segAng) * segLen;
+            hy[k] = hy[k - 1] + Math.sin(segAng) * segLen;
+            refAng = segAng;
+          }
+        }
+
+        // Write cell centers & tangents strictly from shared poles (poleGap === 0.0000px always!)
+        for (let k = 1; k <= m; k++) {
+          const idx = anchorIdx + k * step;
+          const slot = layout[idx];
+          const px = hx[k - 1];
+          const py = hy[k - 1];
+          const qx = hx[k];
+          const qy = hy[k];
+          slot.x = (px + qx) * 0.5;
+          slot.y = (py + qy) * 0.5;
+          slot.angle = step > 0
+            ? Math.atan2(qy - py, qx - px)
+            : Math.atan2(py - qy, px - qx);
+        }
+      }
+
+      solveFreeFragment(startIdx, endIdx, hero, enforceHero) {
+        const cells = this.cells;
+        const layout = this.cellLayout;
+        const m = endIdx - startIdx + 1;
+        if (m <= 0 || m + 1 >= this.fragX.length) return;
+
+        const padBase = 12 * HS;
+        const MAX_BEND = 0.355;
+        const fx = this.fragX;
+        const fy = this.fragY;
+
+        // Seed shared poles from current cell endpoints
+        const s0 = layout[startIdx];
+        fx[0] = s0.x - Math.cos(s0.angle) * s0.len * 0.5;
+        fy[0] = s0.y - Math.sin(s0.angle) * s0.len * 0.5;
+        let fragCx = 0;
+        let fragCy = 0;
+        let baseCx = 0;
+        let baseCy = 0;
+        let maxRad = 0;
+        for (let k = 0; k < m; k++) {
+          const ci = startIdx + k;
+          const sl = layout[ci];
+          fx[k + 1] = sl.x + Math.cos(sl.angle) * sl.len * 0.5;
+          fy[k + 1] = sl.y + Math.sin(sl.angle) * sl.len * 0.5;
+          fragCx += sl.x;
+          fragCy += sl.y;
+          baseCx += sl.x - this.cellOffX[ci];
+          baseCy += sl.y - this.cellOffY[ci];
+          if (cells[ci].rad > maxRad) maxRad = cells[ci].rad;
+        }
+        fragCx /= m;
+        fragCy /= m;
+        baseCx /= m;
+        baseCy /= m;
+
+        // Pure geometric flank escape (zero runaway, zero hockey-puck bulldozing):
+        // Because the hero is ~1.7× wider (rx) than tall (ry), nose-on radial pushes surf the
+        // fragment straight ahead of the bumper forever. Instead, when the fragment contacts the
+        // hero's front/body while displaced or nose-on, shift it minimally along the latched
+        // lateral flank (±hero.ry + pad) so it slides smoothly past the cheek (~35–60px max) and
+        // detaches immediately as the hero cruises past.
+        if (enforceHero && hero) {
+          const padHit = maxRad + padBase;
+          let minR2 = Infinity;
+          for (let k = 0; k <= m; k++) {
+            const r2 = this.heroEllipseTest(hero, fx[k], fy[k], padHit, padHit).r2;
+            if (r2 < minR2) minR2 = r2;
+            if (k < m) {
+              const mx = (fx[k] + fx[k + 1]) * 0.5;
+              const my = (fy[k] + fy[k + 1]) * 0.5;
+              const mr2 = this.heroEllipseTest(hero, mx, my, padHit, padHit).r2;
+              if (mr2 < minR2) minR2 = mr2;
+            }
+          }
+          if (minR2 < 1.0) {
+            const cNeg = Math.cos(-hero.angle);
+            const sNeg = Math.sin(-hero.angle);
+            const dfx = fragCx - hero.x;
+            const dfy = fragCy - hero.y;
+            const fLx = dfx * cNeg - dfy * sNeg;
+            const fLy = dfx * sNeg + dfy * cNeg;
+            const flankA = hero.rx + padHit;
+            const flankB = hero.ry + padHit;
+            // Nose-on zone: hero is pushing fragment along +X instead of around its narrower flank
+            if (Math.abs(fLy) < flankB * 0.92 && Math.abs(fLx) < flankA * 1.15) {
+              if (this.fragFlankSign === 0) {
+                const dbx = baseCx - hero.x;
+                const dby = baseCy - hero.y;
+                const bLy = dbx * sNeg + dby * cNeg;
+                this.fragFlankSign = Math.abs(bLy) > 2
+                  ? (bLy >= 0 ? 1 : -1)
+                  : (fLy >= 0 ? 1 : -1);
+              }
+              const targetShiftLy = Math.min(2.8, Math.max(0.6, (flankB * 0.98 - this.fragFlankSign * fLy) * 0.35));
+              const dyLocal = this.fragFlankSign * targetShiftLy;
+              const perpX = -Math.sin(hero.angle) * dyLocal;
+              const perpY = Math.cos(hero.angle) * dyLocal;
+              for (let k = 0; k <= m; k++) {
+                fx[k] += perpX;
+                fy[k] += perpY;
+              }
+            }
+          } else {
+            this.fragFlankSign = 0;
+          }
+        } else {
+          this.fragFlankSign = 0;
+        }
+
+        const midK = m >> 1;
+        for (let iter = 0; iter < 10; iter++) {
+          if (enforceHero && hero) {
+            for (let k = 0; k <= m; k++) {
+              const cIdx = startIdx + Math.min(k, m - 1);
+              const pad = cells[cIdx].rad + padBase;
+              const jp = this.pushPointOutOfHero(hero, fx[k], fy[k], pad);
+              if (jp) {
+                const dx = jp.x - fx[k];
+                const dy = jp.y - fy[k];
+                fx[k] = jp.x;
+                fy[k] = jp.y;
+                if (k > 0) { fx[k - 1] += dx * 0.35; fy[k - 1] += dy * 0.35; }
+                if (k < m) { fx[k + 1] += dx * 0.35; fy[k + 1] += dy * 0.35; }
+              }
+              if (k < m) {
+                const x0 = fx[k];
+                const y0 = fy[k];
+                const x1 = fx[k + 1];
+                const y1 = fy[k + 1];
+                for (let si = 1; si <= 3; si++) {
+                  const frac = si * 0.25;
+                  const sx = x0 + (x1 - x0) * frac;
+                  const sy = y0 + (y1 - y0) * frac;
+                  const sp = this.pushPointOutOfHero(hero, sx, sy, pad);
+                  if (sp) {
+                    const weight = si === 2 ? 0.85 : 0.55;
+                    const dx = (sp.x - sx) * weight;
+                    const dy = (sp.y - sy) * weight;
+                    fx[k] += dx; fy[k] += dy;
+                    fx[k + 1] += dx; fy[k + 1] += dy;
+                  }
+                }
+              }
+            }
+          }
+
+          // Project exact lengths & bounded bend outward from middle pole in both directions
+          // Use opposite of midK->midK+1 as backward refAng so midK itself never kinks past MAX_BEND
+          let midBackRef = null;
+          if (midK < m) {
+            let refAng = Math.atan2(fy[midK + 1] - fy[midK], fx[midK + 1] - fx[midK]);
+            for (let k = midK; k < m; k++) {
+              const segLen = layout[startIdx + k].len;
+              const dx = fx[k + 1] - fx[k];
+              const dy = fy[k + 1] - fy[k];
+              const rawAng = (dx * dx + dy * dy) > 0.0001 ? Math.atan2(dy, dx) : refAng;
+              const segAng = refAng + clamp(normalizeAngle(rawAng - refAng), -MAX_BEND, MAX_BEND);
+              if (k === midK) midBackRef = normalizeAngle(segAng + Math.PI);
+              fx[k + 1] = fx[k] + Math.cos(segAng) * segLen;
+              fy[k + 1] = fy[k] + Math.sin(segAng) * segLen;
+              refAng = segAng;
+            }
+          }
+          if (midK > 0) {
+            let refAng = midBackRef !== null
+              ? midBackRef
+              : Math.atan2(fy[midK - 1] - fy[midK], fx[midK - 1] - fx[midK]);
+            for (let k = midK; k > 0; k--) {
+              const segLen = layout[startIdx + k - 1].len;
+              const dx = fx[k - 1] - fx[k];
+              const dy = fy[k - 1] - fy[k];
+              const rawAng = (dx * dx + dy * dy) > 0.0001 ? Math.atan2(dy, dx) : refAng;
+              const segAng = refAng + clamp(normalizeAngle(rawAng - refAng), -MAX_BEND, MAX_BEND);
+              fx[k - 1] = fx[k] + Math.cos(segAng) * segLen;
+              fy[k - 1] = fy[k] + Math.sin(segAng) * segLen;
+              refAng = segAng;
+            }
+          }
+        }
+
+        for (let k = 0; k < m; k++) {
+          const sl = layout[startIdx + k];
+          const px = fx[k], py = fy[k], qx = fx[k + 1], qy = fy[k + 1];
+          sl.x = (px + qx) * 0.5;
+          sl.y = (py + qy) * 0.5;
+          sl.angle = Math.atan2(qy - py, qx - px);
+        }
+      }
+
       computeLayout() {
         const n = this.cells.length;
+        const breaks = this.breaks;
+        const broken = breaks.length > 0;
         let s = this.scrollShift;
         for (let i = 0; i < n; i++) {
           const c = this.cells[i];
@@ -1612,21 +1961,458 @@
           const nx = -pt.ty;
           const ny = pt.tx;
           const slot = this.cellLayout[i];
-          slot.x = pt.x + nx * c.latJitter;
-          slot.y = pt.y + ny * c.latJitter;
-          slot.angle = Math.atan2(pt.ty, pt.tx) + c.yawJitter;
+          slot.x = pt.x + nx * c.latJitter + (broken ? this.cellOffX[i] : 0);
+          slot.y = pt.y + ny * c.latJitter + (broken ? this.cellOffY[i] : 0);
+          slot.angle = (broken && this.hasSavedAng) ? this.savedAng[i] : (Math.atan2(pt.ty, pt.tx) + (broken ? 0 : c.yawJitter));
           slot.s = sCenter;
           slot.len = len;
           slot.valid = i < this.cellLayout.length;
           if (i < n - 1) s += len + c.gapAfter * Math.min(c.sepFactor, this.cells[i + 1].sepFactor);
         }
+
+        if (broken) {
+          const enforceHero = !reducedMotion;
+          if (breaks.length === 1) {
+            const b0 = breaks[0];
+            const anchor0 = Math.max(0, b0.idx - this.halfFlexSpan);
+            const anchor1 = Math.min(n - 1, b0.idx + this.halfFlexSpan + 1);
+            this.solveBrokenHalf(anchor0, b0.idx, 1, this.curHero, enforceHero);
+            this.solveBrokenHalf(anchor1, b0.idx + 1, -1, this.curHero, enforceHero);
+            this.fragFlankSign = 0;
+          } else {
+            const b0 = breaks[0];
+            const b1 = breaks[1];
+            const anchor0 = Math.max(0, b0.idx - this.halfFlexSpan);
+            const anchor1 = Math.min(n - 1, b1.idx + this.halfFlexSpan + 1);
+            this.solveBrokenHalf(anchor0, b0.idx, 1, this.curHero, enforceHero);
+            this.solveFreeFragment(b0.idx + 1, b1.idx, this.curHero, enforceHero);
+            this.solveBrokenHalf(anchor1, b1.idx + 1, -1, this.curHero, enforceHero);
+          }
+          for (let i = 0; i < n; i++) this.savedAng[i] = this.cellLayout[i].angle;
+          this.hasSavedAng = true;
+        }
       }
 
-      update(deltaTime) {
+      heroVicinityHit(hero, wx, wy) {
+        const dx = wx - hero.x;
+        const dy = wy - hero.y;
+        const c = Math.cos(-hero.angle);
+        const s = Math.sin(-hero.angle);
+        const lx = dx * c - dy * s;
+        const ly = dx * s + dy * c;
+        // Shifted rearward by -16*HS to envelope all 4 trailing flagella behind -hero.rx
+        const shiftLx = lx + 16 * HS;
+        const a = hero.rx + 50 * HS;
+        const b = hero.ry * 1.15 + 34 * HS;
+        const ex = shiftLx / a;
+        const ey = ly / b;
+        return ex * ex + ey * ey <= 1.0;
+      }
+
+      heroBlocksCorridor(hero, ax, ay, bx, by, pad) {
+        const dx = bx - ax;
+        const dy = by - ay;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 1.0) return false;
+        // Keep corridor check strictly local to the next 45*HS of return motion so a hero
+        // sitting far away down the screen never pins a displaced fragment stranded.
+        const checkLen = Math.min(dist, 45 * HS);
+        const sx = (dx / dist) * checkLen;
+        const sy = (dy / dist) * checkLen;
+        const c = Math.cos(-hero.angle);
+        const s = Math.sin(-hero.angle);
+        const a = hero.rx + pad;
+        const b = hero.ry + pad;
+        for (let si = 0; si <= 4; si++) {
+          const t = si * 0.25;
+          const ox = ax + sx * t - hero.x;
+          const oy = ay + sy * t - hero.y;
+          const lx = ox * c - oy * s;
+          const ly = ox * s + oy * c;
+          const ex = lx / a;
+          const ey = ly / b;
+          if (ex * ex + ey * ey <= 1.0) return true;
+        }
+        return false;
+      }
+
+      updateBreakPhysics(hero, dt) {
+        this.curHero = hero;
+        if (this.recentClosedCooldown > 0) {
+          this.recentClosedCooldown = Math.max(0, this.recentClosedCooldown - dt);
+          if (this.recentClosedCooldown <= 0) this.recentClosedIdx = -1;
+        }
+        const n = this.cells.length;
+        const breaks = this.breaks;
+
+        // Sanitize invalid indices after aggressive resize
+        for (let i = breaks.length - 1; i >= 0; i--) {
+          if (breaks[i].idx < 1 || breaks[i].idx >= n - 2) {
+            breaks.splice(i, 1);
+          }
+        }
+        if (breaks.length === 0) this.resetBreakOffsets();
+
+        // Check 5 centerline samples along EVERY visible rod so even a direct nose-first hit
+        // into the middle of a rod breaks immediately and clears on frame 0 with zero overlap.
+        this.computeLayout();
+        if (!reducedMotion && hero && n >= 6) {
+          const minIdx = 2;
+          const maxIdx = n - 3;
+          const noseX = hero.x + Math.cos(hero.angle) * hero.rx;
+          const noseY = hero.y + Math.sin(hero.angle) * hero.rx;
+          let hitIdx = -1;
+          let bestNoseDist = Infinity;
+          let hitX = 0;
+          let hitY = 0;
+
+          const pickNearestJunction = (rodIdx, sampleX, sampleY, isHardHit) => {
+            const c0 = clamp(rodIdx - 1, minIdx, maxIdx);
+            const c1 = clamp(rodIdx, minIdx, maxIdx);
+            let bestJ = -1;
+            let bestD = Infinity;
+            let bestJx = 0;
+            let bestJy = 0;
+            for (let k = 0; k < 2; k++) {
+              const j = k === 0 ? c0 : c1;
+              if (k === 1 && c1 === c0) continue;
+              // Cooldown only suppresses padded pre-touch flicker on the exact same junction;
+              // genuine body penetration always overrides cooldown so zero overlap can occur.
+              if (!isHardHit && this.recentClosedIdx !== -1 && Math.abs(j - this.recentClosedIdx) < 2) continue;
+              let tooCloseActive = false;
+              for (let b = 0; b < breaks.length; b++) {
+                if (Math.abs(j - breaks[b].idx) < 2) { tooCloseActive = true; break; }
+              }
+              if (tooCloseActive) continue;
+              const jSlot = this.cellLayout[j];
+              const jHalf = jSlot.len * 0.5;
+              const jx = jSlot.x + Math.cos(jSlot.angle) * jHalf;
+              const jy = jSlot.y + Math.sin(jSlot.angle) * jHalf;
+              const d = Math.hypot(jx - sampleX, jy - sampleY);
+              if (d < bestD) { bestD = d; bestJ = j; bestJx = jx; bestJy = jy; }
+            }
+            return bestJ === -1 ? null : { j: bestJ, jx: bestJx, jy: bestJy };
+          };
+
+          let scanS = this.scrollShift;
+          for (let i = 0; i < n; i++) {
+            const c = this.cells[i];
+            const cLen = c.baseLen * c.lenFactor;
+            const ptBase = breaks.length > 0 ? this.sampleAtS(scanS + cLen * 0.5) : null;
+            if (i < n - 1) scanS += cLen + c.gapAfter * Math.min(c.sepFactor, this.cells[i + 1].sepFactor);
+
+            const slot = this.cellLayout[i];
+            const half = slot.len * 0.5;
+            const ca = Math.cos(slot.angle);
+            const sa = Math.sin(slot.angle);
+            const softPad = c.rad + 7 * HS;
+            const hardPad = c.rad + 4 * HS;
+
+            let hitSample = null;
+            let hitHard = false;
+            for (let si = 0; si <= 4; si++) {
+              const u = -1 + si * 0.5;
+              const px = slot.x + ca * half * u;
+              const py = slot.y + sa * half * u;
+              const softTest = this.heroEllipseTest(hero, px, py, softPad, softPad);
+              if (softTest.r2 <= 1.0) {
+                const isHard = this.heroEllipseTest(hero, px, py, hardPad, hardPad).r2 <= 1.0;
+                const d = Math.hypot(px - noseX, py - noseY);
+                if (!hitSample || (isHard && !hitHard) || (isHard === hitHard && d < hitSample.d)) {
+                  hitSample = { px, py, d };
+                  hitHard = isHard;
+                }
+              }
+            }
+
+            if (hitSample) {
+              const picked = pickNearestJunction(i, hitSample.px, hitSample.py, hitHard);
+              if (picked) {
+                const nd = Math.hypot(hitSample.px - noseX, hitSample.py - noseY);
+                if (nd < bestNoseDist) {
+                  bestNoseDist = nd;
+                  hitIdx = picked.j;
+                  hitX = picked.jx;
+                  hitY = picked.jy;
+                }
+              }
+            } else if (breaks.length > 0 && ptBase) {
+              // When another break is open, solveBrokenHalf keeps adjacent rods pushed out to
+              // rad + 12*HS; also test resting baseline rod samples when |cand - active.idx| >= 3
+              // so returning across a distinct section still breaks right at hero's actual contact.
+              let farFromAllActive = true;
+              for (let b = 0; b < breaks.length; b++) {
+                if (Math.abs(i - breaks[b].idx) < 3) { farFromAllActive = false; break; }
+              }
+              if (farFromAllActive) {
+                const bCx = ptBase.x + (-ptBase.ty) * c.latJitter;
+                const bCy = ptBase.y + ptBase.tx * c.latJitter;
+                for (let si = 0; si <= 4; si++) {
+                  const u = -1 + si * 0.5;
+                  const px = bCx + ptBase.tx * half * u;
+                  const py = bCy + ptBase.ty * half * u;
+                  if (this.heroEllipseTest(hero, px, py, softPad, softPad).r2 <= 1.0) {
+                    const jCand = clamp(i, minIdx, maxIdx);
+                    let farJ = true;
+                    for (let b = 0; b < breaks.length; b++) {
+                      if (Math.abs(jCand - breaks[b].idx) < 3) { farJ = false; break; }
+                    }
+                    if (farJ && (this.recentClosedIdx === -1 || Math.abs(jCand - this.recentClosedIdx) >= 2)) {
+                      const nd = Math.hypot(px - noseX, py - noseY);
+                      if (nd < bestNoseDist) {
+                        bestNoseDist = nd;
+                        hitIdx = jCand;
+                        hitX = px;
+                        hitY = py;
+                      }
+                    }
+                    break;
+                  }
+                }
+              }
+            }
+          }
+
+          if (hitIdx !== -1) {
+            // Cleanly prune any nearly-closed old break before adding a fresh one
+            for (let i = breaks.length - 1; i >= 0; i--) {
+              const br = breaks[i];
+              const l0 = this.cellLayout[br.idx];
+              const l1 = this.cellLayout[br.idx + 1];
+              const g = Math.hypot(
+                (l1.x - Math.cos(l1.angle) * l1.len * 0.5) - (l0.x + Math.cos(l0.angle) * l0.len * 0.5),
+                (l1.y - Math.sin(l1.angle) * l1.len * 0.5) - (l0.y + Math.sin(l0.angle) * l0.len * 0.5)
+              );
+              if (g < 1.5 && br.state === 'healing') {
+                breaks.splice(i, 1);
+              }
+            }
+            // Strictly cap at 2 simultaneous breaks: drop the unoccupied (healing) break farthest from hero if full
+            if (breaks.length >= this.maxBreaks) {
+              let farI = -1;
+              let farD = -1;
+              for (let i = 0; i < breaks.length; i++) {
+                if (breaks[i].state === 'healing') {
+                  const d = Math.hypot(hero.x - breaks[i].bx, hero.y - breaks[i].by);
+                  if (d > farD) { farD = d; farI = i; }
+                }
+              }
+              if (farI === -1) {
+                for (let i = 0; i < breaks.length; i++) {
+                  const d = Math.hypot(hero.x - breaks[i].bx, hero.y - breaks[i].by);
+                  if (d > farD) { farD = d; farI = i; }
+                }
+              }
+              breaks.splice(farI, 1);
+            }
+
+            breaks.push({
+              idx: hitIdx,
+              bx: hitX,
+              by: hitY,
+              state: 'parting',
+              clearDwell: 0,
+              healRippleFired: false,
+            });
+            breaks.sort((a, b) => a.idx - b.idx);
+            if (!this.hasSavedAng) {
+              for (let i = 0; i < n; i++) this.savedAng[i] = this.cellLayout[i].angle;
+              this.hasSavedAng = true;
+            }
+            this.computeLayout();
+            spawnRipple(hitX, hitY, 18 * this.BS, { r: 108, g: 122, b: 130 }, 0.16, 0.45, 0.9);
+          }
+        }
+
+        if (breaks.length === 0) return;
+
+        this.swayPhase += dt * 0.035;
+
+        // Refresh unbroken baseline junction positions for every active break
+        let s = this.scrollShift;
+        for (let i = 0; i < n; i++) {
+          const c = this.cells[i];
+          const len = c.baseLen * c.lenFactor;
+          const pt = this.sampleAtS(s + len * 0.5);
+          for (let k = 0; k < breaks.length; k++) {
+            if (i === breaks[k].idx) {
+              breaks[k].bx = pt.x + pt.tx * (len * 0.5);
+              breaks[k].by = pt.y + pt.ty * (len * 0.5);
+            }
+          }
+          if (i < n - 1) s += len + c.gapAfter * Math.min(c.sepFactor, this.cells[i + 1].sepFactor);
+        }
+
+        // Update vicinity hold / 0.8s dwell independently for each active break,
+        // including ALL cells & return corridors so healing never snaps back across the hero.
+        const firstBreak = breaks[0];
+        const lastBreak = breaks[breaks.length - 1];
+        const anchor0 = Math.max(0, firstBreak.idx - this.halfFlexSpan);
+        const anchor1 = Math.min(n - 1, lastBreak.idx + this.halfFlexSpan + 1);
+
+        let topBlocked = false;
+        let botBlocked = false;
+        let midBlocked = false;
+        if (!reducedMotion && hero) {
+          s = this.scrollShift;
+          for (let i = 0; i < n; i++) {
+            const c = this.cells[i];
+            const len = c.baseLen * c.lenFactor;
+            if (i > anchor0 && i < anchor1) {
+              const pt = this.sampleAtS(s + len * 0.5);
+              const bx = pt.x + (-pt.ty) * c.latJitter;
+              const by = pt.y + pt.tx * c.latJitter;
+              const slot = this.cellLayout[i];
+              const blocked =
+                this.heroVicinityHit(hero, slot.x, slot.y) ||
+                this.heroBlocksCorridor(hero, slot.x, slot.y, bx, by, c.rad + 10 * HS);
+              if (blocked) {
+                if (i <= firstBreak.idx) topBlocked = true;
+                else if (i >= lastBreak.idx + 1) botBlocked = true;
+                else midBlocked = true;
+              }
+            }
+            if (i < n - 1) s += len + c.gapAfter * Math.min(c.sepFactor, this.cells[i + 1].sepFactor);
+          }
+        }
+
+        for (let k = 0; k < breaks.length; k++) {
+          const br = breaks[k];
+          const t0 = this.cellLayout[br.idx];
+          const t1 = this.cellLayout[br.idx + 1];
+          const tip0X = t0.x + Math.cos(t0.angle) * t0.len * 0.5;
+          const tip0Y = t0.y + Math.sin(t0.angle) * t0.len * 0.5;
+          const tip1X = t1.x - Math.cos(t1.angle) * t1.len * 0.5;
+          const tip1Y = t1.y - Math.sin(t1.angle) * t1.len * 0.5;
+          const chordX = (tip0X + tip1X) * 0.5;
+          const chordY = (tip0Y + tip1Y) * 0.5;
+          br.gap = Math.hypot(tip1X - tip0X, tip1Y - tip0Y);
+
+          const strandBlocked = breaks.length === 1
+            ? (topBlocked || botBlocked)
+            : (k === 0 ? (topBlocked || midBlocked) : (botBlocked || midBlocked));
+
+          const near = !reducedMotion && hero && (
+            strandBlocked ||
+            this.heroVicinityHit(hero, br.bx, br.by) ||
+            this.heroVicinityHit(hero, tip0X, tip0Y) ||
+            this.heroVicinityHit(hero, tip1X, tip1Y) ||
+            this.heroVicinityHit(hero, chordX, chordY)
+          );
+
+          if (reducedMotion) {
+            br.clearDwell = 48;
+            br.state = 'healing';
+          } else if (near) {
+            br.clearDwell = 0;
+            br.state = 'parting';
+          } else if (br.state === 'parting') {
+            br.clearDwell += dt;
+            if (br.clearDwell >= 48) br.state = 'healing';
+          }
+        }
+
+        const decay = Math.pow(0.982, dt);
+        const baseMaxHealStep = 0.65 * dt;
+
+        // Per-strand max error for invisible zero-pop handoff
+        let topErr = 0, topAngErr = 0;
+        let botErr = 0, botAngErr = 0;
+        let midErr = 0, midAngErr = 0;
+
+        s = this.scrollShift;
+        for (let i = 0; i < n; i++) {
+          const c = this.cells[i];
+          const len = c.baseLen * c.lenFactor;
+          const pt = this.sampleAtS(s + len * 0.5);
+          const bx = pt.x + (-pt.ty) * c.latJitter;
+          const by = pt.y + pt.tx * c.latJitter;
+          const baseAng = Math.atan2(pt.ty, pt.tx);
+
+          if (i > anchor0 && i < anchor1) {
+            const inTop = i <= firstBreak.idx;
+            const inBot = i >= lastBreak.idx + 1;
+            const isHealing = inTop
+              ? firstBreak.state === 'healing'
+              : inBot
+                ? lastBreak.state === 'healing'
+                : (firstBreak.state === 'healing' && lastBreak.state === 'healing');
+
+            let curOffX = this.cellLayout[i].x - bx;
+            let curOffY = this.cellLayout[i].y - by;
+            if (isHealing) {
+              const dmBefore = Math.hypot(curOffX, curOffY);
+              const cellMaxStep = dmBefore > 40 * HS
+                ? Math.min(1.85, 0.65 + (dmBefore - 40 * HS) * 0.018) * dt
+                : baseMaxHealStep;
+              let nextX = curOffX * decay;
+              let nextY = curOffY * decay;
+              const sdx = nextX - curOffX;
+              const sdy = nextY - curOffY;
+              const sm = Math.hypot(sdx, sdy);
+              if (sm > cellMaxStep) {
+                const sc = cellMaxStep / sm;
+                nextX = curOffX + sdx * sc;
+                nextY = curOffY + sdy * sc;
+              }
+              curOffX = nextX;
+              curOffY = nextY;
+              this.savedAng[i] = normalizeAngle(baseAng + normalizeAngle(this.savedAng[i] - baseAng) * decay);
+            } else {
+              const swayMag = 0.028 * dt;
+              curOffX += Math.sin(this.swayPhase + i * 0.65) * swayMag;
+              curOffY += Math.cos(this.swayPhase * 0.85 + i * 0.5) * swayMag;
+            }
+            this.cellOffX[i] = curOffX;
+            this.cellOffY[i] = curOffY;
+
+            const dm = Math.hypot(curOffX, curOffY);
+            const ae = Math.abs(normalizeAngle(this.cellLayout[i].angle - baseAng));
+            if (inTop) { if (dm > topErr) topErr = dm; if (ae > topAngErr) topAngErr = ae; }
+            else if (inBot) { if (dm > botErr) botErr = dm; if (ae > botAngErr) botAngErr = ae; }
+            else { if (dm > midErr) midErr = dm; if (ae > midAngErr) midAngErr = ae; }
+          } else {
+            this.cellOffX[i] = 0;
+            this.cellOffY[i] = 0;
+            this.savedAng[i] = baseAng;
+          }
+          if (i < n - 1) s += len + c.gapAfter * Math.min(c.sepFactor, this.cells[i + 1].sepFactor);
+        }
+
+        // Fire contact ripple once as each break closes, and fuse seamlessly with zero pop
+        for (let k = breaks.length - 1; k >= 0; k--) {
+          const br = breaks[k];
+          if (br.state !== 'healing') continue;
+          if (!br.healRippleFired && br.gap <= 1.2) {
+            br.healRippleFired = true;
+            spawnRipple(br.bx, br.by, 24 * this.BS, { r: 108, g: 126, b: 124 }, 0.24, 0.48, 1.0);
+          }
+          const sideErr = breaks.length === 1
+            ? Math.max(topErr, botErr)
+            : (k === 0 ? Math.max(topErr, midErr) : Math.max(botErr, midErr));
+          const sideAngErr = breaks.length === 1
+            ? Math.max(topAngErr, botAngErr)
+            : (k === 0 ? Math.max(topAngErr, midAngErr) : Math.max(botAngErr, midAngErr));
+          if (sideErr < 0.35 && br.gap < 0.5 && sideAngErr < 0.015) {
+            this.recentClosedIdx = br.idx;
+            this.recentClosedCooldown = 36;
+            breaks.splice(k, 1);
+          }
+        }
+        if (breaks.length === 0) {
+          this.resetBreakOffsets();
+        }
+      }
+
+      update(deltaTime, hero = null) {
         const speedScale = reducedMotion ? 0.2 : 1.0;
         const dt = deltaTime * speedScale;
         this.flexPhase += dt * 0.0046; // Calm ~22s breathing wave
         this.updateCurve(false);
+        this.updateBreakPhysics(hero, deltaTime);
+
+        // Freeze division & edge trim cleanly while any break is active so indices never shift
+        if (this.breaks.length > 0) return;
 
         // Gently grow recently divided sisters & ease their gap open
         for (let i = 0; i < this.cells.length; i++) {
@@ -1848,18 +2634,25 @@
       draw() {
         this.computeLayout();
         const n = this.cells.length;
+        const breaks = this.breaks;
 
-        // Draw flush pole-to-pole boxcar bacilli along the top-right organic curve (zero air gaps)
+        // Draw flush pole-to-pole rounded bacilli along top-right curve (all snapped tips get free dome caps)
         for (let i = 0; i < n; i++) {
           const c = this.cells[i];
           const slot = this.cellLayout[i];
           const pinch = (c === this.dividingCell && this.divideProgress > 0.38)
             ? easeInOutSine(clamp((this.divideProgress - 0.38) / 0.62, 0, 1))
             : 0;
+          let isFirst = i === 0;
+          let isLast = i === n - 1;
+          for (let b = 0; b < breaks.length; b++) {
+            if (i === breaks[b].idx + 1) isFirst = true;
+            if (i === breaks[b].idx) isLast = true;
+          }
           ctx.save();
           ctx.translate(slot.x, slot.y);
           ctx.rotate(slot.angle);
-          this.drawBacillusBody(c, slot.len * 0.5, pinch, i === 0, i === n - 1);
+          this.drawBacillusBody(c, slot.len * 0.5, pinch, isFirst, isLast);
           ctx.restore();
         }
       }
@@ -2377,7 +3170,9 @@
         food.draw();
       }
 
-      bacilliArch.update(deltaTime);
+      hero.update(foodParticles, flagellates, currentObstacles, currentTime, deltaTime);
+
+      bacilliArch.update(deltaTime, hero);
       bacilliArch.draw();
 
       bottomLeftCluster.update(deltaTime);
@@ -2388,7 +3183,6 @@
         flagellates[i].draw();
       }
 
-      hero.update(foodParticles, flagellates, currentObstacles, currentTime, deltaTime);
       hero.draw();
 
       rafId = requestAnimationFrame(animate);
