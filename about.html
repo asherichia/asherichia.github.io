@@ -14,6 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="assets/js/aurora-bg.js" defer></script>
   <script src="assets/js/microbe-animation.js"></script>
   <style>
     /* Muted accents picked to sit with the background particles rather than shout */
@@ -29,7 +30,7 @@
 
     body {
       font-family: 'Roboto Mono', monospace;
-      background: #f5f5f5;
+      background-color: #f7f9fc;
       color: #333;
       overflow-x: hidden;
       position: relative;
@@ -37,6 +38,16 @@
       display: flex;
       flex-direction: column;
       min-height: 100vh;
+    }
+
+    /* Lightweight low-res drifting aurora canvas behind the microbe canvas */
+    .aurora-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
     }
 
     .background-canvas {
@@ -132,9 +143,7 @@
     }
 
     .panel {
-      background: rgba(252, 252, 252, 0.82);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(252, 252, 252, 0.91);
       border: 1px solid #333;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     }
@@ -277,9 +286,7 @@
       font-family: 'Roboto Mono', monospace;
       font-size: 13px;
       padding: 12px 18px;
-      background: rgba(240, 240, 240, 0.75);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(240, 240, 240, 0.90);
       border: 1px solid #333;
       border-right: none;
       cursor: pointer;
@@ -434,43 +441,44 @@
     .role-chip b { font-weight: 700; color: #111; }
     .role-chip span.where { color: #777; }
 
-    /* --- Footer --- */
+        /* Clean hairline footer matching a-notebook */
     .modern-footer {
       position: relative;
       z-index: 20;
-      padding: 1rem 0;
-      background-color: #222;
+      width: 100%;
+      padding: 0;
+      background: transparent;
+      border-top: 1px solid rgba(24, 28, 30, 0.16);
       margin-top: 40px;
     }
 
     .footer-social-container {
+      width: 100%;
+      padding: 14px clamp(24px, 7vw, 108px);
       display: flex;
-      justify-content: center;
+      justify-content: flex-end;
       align-items: center;
-      gap: 1rem;
+      gap: 6px;
     }
 
     .footer-icon {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 3rem;
-      height: 3rem;
-      border-radius: 50%;
-      color: white;
-      font-size: 1.2rem;
-      background-color: rgba(255, 255, 255, 0.4);
-      transition: all 0.3s ease;
+      width: 36px;
+      height: 36px;
+      border-radius: 0;
+      color: #4b555a;
+      font-size: 15px;
+      background: transparent;
       text-decoration: none;
+      transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .footer-icon:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
-    .footer-icon:nth-child(1):hover { color: #1DA1F2; }
-    .footer-icon:nth-child(2):hover { color: #0285FF; }
-    .footer-icon:nth-child(3):hover { color: #0077B5; }
-    .footer-icon:nth-child(4):hover { color: #4285F4; }
-    .footer-icon:nth-child(5):hover { color: #333333; }
-    .footer-icon:nth-child(6):hover { color: #D44638; }
+    .footer-icon:hover {
+      color: #181c1e;
+      transform: translateY(-2px);
+    }
 
     @media (max-width: 860px) {
       .layout {
@@ -511,7 +519,8 @@
 
       .role-chip { grid-template-columns: 1fr; gap: 4px; }
 
-      .footer-icon { width: 2.5rem; height: 2.5rem; font-size: 1rem; }
+      .footer-social-container { justify-content: center; padding: 12px 16px; }
+      .footer-icon { width: 36px; height: 36px; font-size: 15px; }
       .footer-social-container { gap: 0.5rem; }
     }
     @media (max-width: 420px) {
@@ -524,6 +533,7 @@
 </head>
 <body data-auto-init-microbe data-microbe-obstacles=".panel" data-microbe-food-count="25"
       data-microbe-background-food-count="30" data-microbe-spawn-x="0.2" data-microbe-spawn-y="0.5">
+  <canvas class="aurora-canvas" id="aurora-canvas" aria-hidden="true"></canvas>
   <canvas class="background-canvas" id="canvas"></canvas>
 
   <nav class="nav-container" aria-label="Site navigation">
@@ -594,6 +604,10 @@
       </section>
 
       <section class="panel tabpanel" id="p-career" role="tabpanel" aria-labelledby="tab-career" hidden>
+        <p style="margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid #e2e2e2; font-size:12.5px; line-height:1.6; color:#666;">
+          For the full breakdown of research and projects, see the
+          <a href="research-experience.html" style="color:var(--c-blue); text-decoration:none; border-bottom:1px solid rgba(74,123,167,0.4);">Work page &rarr;</a>
+        </p>
         <div class="entry current">
           <div class="when">Nov 2025 &ndash; Present<br>London, UK</div>
           <div>

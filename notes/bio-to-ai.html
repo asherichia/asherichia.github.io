@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="../assets/js/aurora-bg.js" defer></script>
   <script src="../assets/js/microbe-animation.js"></script>
   <style>
     :root {
@@ -27,7 +28,7 @@
 
     body {
       font-family: 'Roboto Mono', monospace;
-      background: #f5f5f5;
+      background-color: #f7f9fc;
       color: #333;
       overflow-x: hidden;
       position: relative;
@@ -35,6 +36,16 @@
       flex-direction: column;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* Lightweight low-res drifting aurora canvas behind the microbe canvas */
+    .aurora-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
     }
 
     .background-canvas {
@@ -98,9 +109,7 @@
     }
 
     .panel {
-      background: rgba(252, 252, 252, 0.88);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(252, 252, 252, 0.93);
       border: 1px solid #333;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     }
@@ -284,37 +293,44 @@
 
     .cta-btn:hover { transform: translateY(-1px); background: #efefef; border-bottom-color: #333; }
 
+        /* Clean hairline footer matching a-notebook */
     .modern-footer {
       position: relative;
       z-index: 20;
-      padding: 1rem 0;
-      background-color: #222;
+      width: 100%;
+      padding: 0;
+      background: transparent;
+      border-top: 1px solid rgba(24, 28, 30, 0.16);
       margin-top: 40px;
     }
 
-    .footer-social-container { display: flex; justify-content: center; align-items: center; gap: 1rem; }
-
-    .footer-icon {
+    .footer-social-container {
+      width: 100%;
+      padding: 14px clamp(24px, 7vw, 108px);
       display: flex;
+      justify-content: flex-end;
       align-items: center;
-      justify-content: center;
-      width: 3rem;
-      height: 3rem;
-      border-radius: 50%;
-      color: white;
-      font-size: 1.2rem;
-      background-color: rgba(255, 255, 255, 0.4);
-      transition: all 0.3s ease;
-      text-decoration: none;
+      gap: 6px;
     }
 
-    .footer-icon:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
-    .footer-icon:nth-child(1):hover { color: #1DA1F2; }
-    .footer-icon:nth-child(2):hover { color: #0285FF; }
-    .footer-icon:nth-child(3):hover { color: #0077B5; }
-    .footer-icon:nth-child(4):hover { color: #4285F4; }
-    .footer-icon:nth-child(5):hover { color: #333333; }
-    .footer-icon:nth-child(6):hover { color: #D44638; }
+    .footer-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 0;
+      color: #4b555a;
+      font-size: 15px;
+      background: transparent;
+      text-decoration: none;
+      transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .footer-icon:hover {
+      color: #181c1e;
+      transform: translateY(-2px);
+    }
 
     @media (max-width: 860px) {
       .layout { grid-template-columns: 1fr; padding: 76px 16px 30px; }
@@ -325,7 +341,8 @@
       .nav-container { padding: 10px 12px; gap: 6px; }
       .nav-links { gap: 6px; }
       .home-btn, .nav-link { padding: 6px 10px; font-size: 12px; min-height: 34px; }
-      .footer-icon { width: 2.5rem; height: 2.5rem; font-size: 1rem; }
+      .footer-social-container { justify-content: center; padding: 12px 16px; }
+      .footer-icon { width: 36px; height: 36px; font-size: 15px; }
       .footer-social-container { gap: 0.5rem; }
     }
 
@@ -339,6 +356,7 @@
 </head>
 <body data-auto-init-microbe data-microbe-obstacles=".panel" data-microbe-food-count="28"
       data-microbe-background-food-count="32" data-microbe-spawn-x="0.18" data-microbe-spawn-y="0.52">
+  <canvas class="aurora-canvas" id="aurora-canvas" aria-hidden="true"></canvas>
   <canvas class="background-canvas" id="canvas"></canvas>
 
   <nav class="nav-container" aria-label="Site navigation">
