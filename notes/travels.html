@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr Ash Otter - Travel &amp; Photography</title>
+  <meta name="description" content="Interactive travel &amp; photography atlas from places I've visited — hikes, cities, and favourite shots.">
+  <link rel="icon" type="image/png" href="../assets/ui/virus-cursor.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="../assets/atlas/css/travels-shared.css">
+  <link rel="stylesheet" href="../assets/atlas/css/atlas-v3.css">
+  <script src="../assets/js/aurora-bg.js" defer></script>
+  <script src="../assets/js/microbe-animation.js"></script>
+  <script src="../assets/atlas/js/map-engine.js"></script>
+  <script src="../assets/atlas/js/atlas-v3.js"></script>
+</head>
+<body data-auto-init-microbe data-microbe-obstacles=".panel" data-microbe-food-count="20"
+      data-microbe-background-food-count="24" data-microbe-spawn-x="0.14" data-microbe-spawn-y="0.54">
+  <canvas class="aurora-canvas" id="aurora-canvas" aria-hidden="true"></canvas>
+  <canvas class="background-canvas" id="canvas"></canvas>
+
+  <nav class="nav-container" aria-label="Site navigation">
+    <a href="../index.html" class="home-btn" aria-label="Home"><i class="fas fa-home"></i><span class="btn-label">Home</span></a>
+    <div class="nav-links">
+      <a href="../about.html" class="nav-link">About</a>
+      <a href="../research-experience.html" class="nav-link">Work</a>
+      <a href="../notes.html" class="nav-link active" aria-current="page">Notes</a>
+    </div>
+  </nav>
+
+  <main class="page-shell">
+    <div class="crumb-row">
+      <span>&larr; <a class="accent-link" href="../notes.html">Notes</a> / Travel &amp; Photography</span>
+    </div>
+
+    <section class="panel atlas-header-v3" style="border-left-color: var(--c-green);">
+      <div style="width:100%;">
+        <h1>Travel &amp; photography</h1>
+        <p>Favourite photos from places I've been, could have set up a public IG, but got Gemini to help pull this together instead. A random collection of travels from past few years, usually involves getting outdoors as much as possible, ideally without sleeping on the floor. Recommendations welcome.</p>
+        <p style="margin-top:6px;">Current set up - iPhone 18 Pro Max &amp; Lumix GX80 with 25 mm f1.8 lens.</p>
+      </div>
+    </section>
+
+    <section class="panel desk-shell" style="border-top-color: var(--c-green);">
+      <div class="desk-toolbar">
+        <div class="toolbar-left">
+          <button type="button" class="mono-btn" data-view="world" aria-pressed="true">World</button>
+          <button type="button" class="mono-btn" data-view="us" aria-pressed="false">US states</button>
+          <button type="button" class="mono-btn" data-view="europe" aria-pressed="false">Europe</button>
+          <button type="button" class="mono-btn" data-view="asia" aria-pressed="false">Asia</button>
+        </div>
+        <div class="toolbar-right">
+          <button type="button" class="mono-btn" id="btn-zout" aria-label="Zoom out">&minus;</button>
+          <span class="zoom-readout-v3" id="zoom-readout">1.0&times;</span>
+          <button type="button" class="mono-btn" id="btn-zin" aria-label="Zoom in">+</button>
+          <button type="button" class="mono-btn" id="btn-reset">Reset</button>
+        </div>
+      </div>
+
+      <div class="desk-stage-v3 slide-corners">
+        <div id="map-mount"></div>
+        <div class="quiet-hint-pill" id="hint-pill">Double-ring dot = multiple stops &middot; click to zoom &amp; expand</div>
+        <aside class="float-card-v3" id="postcard" aria-live="polite" hidden></aside>
+      </div>
+
+      <div class="filmstrip-dock">
+        <div class="strip-nav-row">
+          <span id="strip-status">Loading postcards…</span>
+          <div class="strip-nav-actions">
+            <button type="button" class="strip-scroll-btn" id="btn-sort">Newest first</button>
+            <button type="button" class="strip-scroll-btn" id="btn-scroll-up" aria-label="Scroll postcards up">&uarr;</button>
+            <button type="button" class="strip-scroll-btn" id="btn-scroll-down" aria-label="Scroll postcards down">&darr;</button>
+          </div>
+        </div>
+        <div class="filmstrip-track is-2row" id="film-track" role="group" aria-label="Travel postcards (vertically scrollable 2-row grid)"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="modern-footer">
+    <div class="footer-social-container">
+      <a href="https://twitter.com/asherichia" target="_blank" rel="noopener noreferrer" class="footer-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="https://bsky.app/profile/asherichia.bsky.social" target="_blank" rel="noopener noreferrer" class="footer-icon" aria-label="Bluesky"><i class="fas fa-cloud"></i></a>
+      <a href="https://www.linkedin.com/in/ashley-otter" target="_blank" rel="noopener noreferrer" class="footer-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://scholar.google.co.uk/citations?hl=en&amp;user=-ckBV9wAAAAJ" target="_blank" rel="noopener noreferrer" class="footer-icon" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+      <a href="https://github.com/asherichia" target="_blank" rel="noopener noreferrer" class="footer-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="mailto:otterad@gmail.com" class="footer-icon" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      const T = window.TravelMap, A = window.AtlasV3;
+
+      const mount = document.getElementById('map-mount');
+      const cardEl = document.getElementById('postcard');
+      const hintEl = document.getElementById('hint-pill');
+      const trackEl = document.getElementById('film-track');
+      const zoomEl = document.getElementById('zoom-readout');
+      const statusEl = document.getElementById('strip-status');
+      const btnSort = document.getElementById('btn-sort');
+      const viewBtns = Array.from(document.querySelectorAll('[data-view]'));
+
+      let dockRight = false, newestFirst = true;
+      let atlas = null, trips = [], timeline = [], thumbs = [], activeEntryIdx = -1, baseData = null;
+      const lightbox = A.createLightbox();
+
+      function areaKey(trip) {
+        return trip.state ? `US-${trip.state}` : (trip.mapCountry || trip.country || '');
+      }
+
+      function buildTimeline() {
+        const rows = [];
+        trips.forEach((trip, pinIdx) => {
+          const dates = Array.isArray(trip.visits) && trip.visits.length ? trip.visits : [trip.date];
+          dates.forEach(date => rows.push({ pinIdx, trip, date }));
+        });
+        rows.sort((a, b) => {
+          const cmpDate = newestFirst ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date);
+          if (cmpDate !== 0) return cmpDate;
+          const vdA = a.trip.visitDetails && a.trip.visitDetails[a.date];
+          const vdB = b.trip.visitDetails && b.trip.visitDetails[b.date];
+          const ordA = (vdA && vdA.order !== undefined) ? vdA.order : (a.trip.order ?? 999);
+          const ordB = (vdB && vdB.order !== undefined) ? vdB.order : (b.trip.order ?? 999);
+          if (ordA !== ordB) return newestFirst ? (ordB - ordA) : (ordA - ordB);
+          const cmpRegion = (a.trip.region || '').localeCompare(b.trip.region || '');
+          if (cmpRegion !== 0) return cmpRegion;
+          const cmpArea = areaKey(a.trip).localeCompare(areaKey(b.trip));
+          if (cmpArea !== 0) return cmpArea;
+          return a.trip.place.localeCompare(b.trip.place);
+        });
+        return rows;
+      }
+
+      function updateRangeLabel() {
+        if (!timeline.length) return;
+        const maxScroll = Math.max(0, trackEl.scrollHeight - trackEl.clientHeight);
+        const cols = window.innerWidth <= 600 ? 2 : (window.innerWidth <= 900 ? 4 : 6);
+        const totalRows = Math.ceil(timeline.length / cols);
+        const rowH = trackEl.scrollHeight / Math.max(1, totalRows);
+        const visRows = Math.max(1, Math.round(trackEl.clientHeight / Math.max(1, rowH)));
+        const firstRow = Math.min(Math.max(0, totalRows - visRows), Math.round(trackEl.scrollTop / Math.max(1, rowH)));
+        const startItem = Math.max(1, firstRow * cols + 1);
+        const endItem = Math.min(timeline.length, (firstRow + visRows) * cols);
+        const hint = maxScroll > 4 ? 'scroll vertically' : 'all visible';
+        statusEl.textContent = `Showing ${startItem}–${endItem} of ${timeline.length} visits (${trips.length} pins · ${hint})`;
+      }
+
+      function mountMapAndStrip() {
+        trips = [...baseData.trips].sort((a, b) => a.date.localeCompare(b.date));
+        if (newestFirst) trips.reverse();
+        timeline = buildTimeline();
+        activeEntryIdx = -1;
+
+        cardEl.hidden = true; hintEl.hidden = false;
+        trackEl.replaceChildren();
+        trackEl.scrollTop = 0;
+
+        atlas = A.createDeskAtlas(mount, { ...baseData, trips }, {
+          width: 1120, height: 520, styleMode: 'agar', clusterMode: 'ring', showXY: true,
+          onSelectTrip: (pinIdx, doZoom) => {
+            const curDate = activeEntryIdx >= 0 && timeline[activeEntryIdx] ? timeline[activeEntryIdx].date : null;
+            let nextEntry = curDate ? timeline.findIndex(e => e.pinIdx === pinIdx && e.date === curDate) : -1;
+            if (nextEntry < 0) nextEntry = timeline.findIndex(e => e.pinIdx === pinIdx);
+            if (nextEntry >= 0) openCard(nextEntry, doZoom);
+          },
+          onZoomChange: (z) => { zoomEl.textContent = `${z.toFixed(1)}×`; },
+        });
+
+        thumbs = timeline.map((entry, entryIdx) => {
+          const t = entry.trip;
+          const vd = t.visitDetails && t.visitDetails[entry.date];
+          const photo = (vd && vd.photos && vd.photos[0]) || (t.photos && t.photos[0]);
+          const acc = T.accentFor(t.accent);
+          const b = T.el('button', {
+            type: 'button', className: 'strip-thumb', style: { '--tint': acc.hex }, 'aria-pressed': 'false',
+            onMouseenter: () => atlas.previewHoverTrip(entry.pinIdx),
+            onMouseleave: () => atlas.previewHoverTrip(-1),
+            onClick: () => openCard(entryIdx, true),
+          },
+            T.el('div', { className: 'st-img' }, photo ? T.el('img', {
+              src: T.safePhotoSrc(photo.thumb || photo.src),
+              alt: photo.alt || t.place,
+              style: photo.objectPosition ? { objectPosition: photo.objectPosition } : null,
+              loading: 'lazy',
+            }) : null),
+            T.el('div', { className: 'st-name', textContent: t.state ? `${t.place} (${t.state})` : t.place }),
+            T.el('div', { className: 'st-date' }, T.el('span', { className: 'st-date-dot' }), T.fmtDate(entry.date))
+          );
+          trackEl.appendChild(b); return b;
+        });
+
+        atlas.setActiveTrip(-1);
+        updateRangeLabel();
+        requestAnimationFrame(updateRangeLabel);
+      }
+
+      function openLightboxFor(idx) {
+        if (idx < 0 || !timeline[idx]) return;
+        const entry = timeline[idx];
+        const t = entry.trip;
+        const vd = t.visitDetails && t.visitDetails[entry.date];
+        const photo = (vd && vd.photos && vd.photos[0]) || (t.photos && t.photos[0]);
+        if (!photo) return;
+        lightbox.open({
+          photo,
+          place: t.place,
+          where: t.stateName ? `${t.stateName}, US` : t.country,
+          date: entry.date,
+          lat: t.lat,
+          lng: t.lng,
+          caption: (vd && vd.caption !== undefined) ? vd.caption : t.caption,
+          accent: t.accent,
+          idx,
+          total: timeline.length,
+          onStep: (k) => {
+            openCard(k, false);
+            openLightboxFor(activeEntryIdx);
+          },
+        });
+      }
+
+      function renderCard() {
+        const entry = timeline[activeEntryIdx];
+        const t = entry.trip;
+        const vd = t.visitDetails && t.visitDetails[entry.date];
+
+        cardEl.classList.toggle('dock-right', dockRight);
+        A.renderFloatCard(cardEl, t, activeEntryIdx, timeline.length, {
+          displayDate: entry.date,
+          caption: (vd && vd.caption !== undefined) ? vd.caption : t.caption,
+          photo: (vd && vd.photos && vd.photos[0]) || (t.photos && t.photos[0]),
+          isRight: dockRight,
+          onExpand: () => openLightboxFor(activeEntryIdx),
+          onDockToggle: () => { dockRight = !dockRight; renderCard(); },
+          onClose: () => { cardEl.hidden = true; hintEl.hidden = false; atlas.syncAxisBadges(); },
+          onStep: (k) => openCard(k, true),
+        });
+      }
+
+      function openCard(nextEntryIdx, doZoom) {
+        activeEntryIdx = (nextEntryIdx + timeline.length) % timeline.length;
+        const entry = timeline[activeEntryIdx];
+        atlas.setActiveTrip(entry.pinIdx);
+        thumbs.forEach((b, i) => b.setAttribute('aria-pressed', i === activeEntryIdx ? 'true' : 'false'));
+        if (thumbs[activeEntryIdx]) thumbs[activeEntryIdx].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+        hintEl.hidden = true; cardEl.hidden = false;
+        renderCard();
+        if (doZoom) atlas.focusTrip(entry.trip, entry.trip.state ? 4.4 : 3.4);
+      }
+
+      trackEl.addEventListener('scroll', updateRangeLabel, { passive: true });
+      window.addEventListener('resize', updateRangeLabel, { passive: true });
+
+      document.getElementById('btn-scroll-up').addEventListener('click', () => {
+        trackEl.scrollBy({ top: -Math.max(150, trackEl.clientHeight * 0.9), behavior: 'smooth' });
+      });
+      document.getElementById('btn-scroll-down').addEventListener('click', () => {
+        trackEl.scrollBy({ top: Math.max(150, trackEl.clientHeight * 0.9), behavior: 'smooth' });
+      });
+      btnSort.addEventListener('click', () => {
+        newestFirst = !newestFirst;
+        btnSort.textContent = newestFirst ? 'Newest first' : 'Oldest first';
+        mountMapAndStrip();
+      });
+
+      A.loadHighResData('..').then(loaded => {
+        baseData = loaded;
+        mountMapAndStrip();
+        viewBtns.forEach(b => b.addEventListener('click', () => { viewBtns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); atlas.fitPreset(b.dataset.view); }));
+        document.getElementById('btn-zin').addEventListener('click', () => atlas.zoomIn());
+        document.getElementById('btn-zout').addEventListener('click', () => atlas.zoomOut());
+        document.getElementById('btn-reset').addEventListener('click', () => { viewBtns.forEach(x => x.setAttribute('aria-pressed', x.dataset.view === 'world' ? 'true' : 'false')); atlas.reset(); });
+      });
+    })();
+  </script>
+</body>
+</html>
