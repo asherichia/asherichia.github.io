@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dr Ash Otter - Travel &amp; Photography</title>
   <meta name="description" content="Interactive travel &amp; photography atlas from places I've visited — hikes, cities, and favourite shots.">
-  <link rel="icon" type="image/png" href="../assets/ui/virus-cursor.png">
+  <link rel="icon" type="image/png" href="assets/ui/virus-cursor.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
         crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="../assets/atlas/css/travels-shared.css">
-  <link rel="stylesheet" href="../assets/atlas/css/atlas-v3.css">
-  <script src="../assets/js/aurora-bg.js" defer></script>
-  <script src="../assets/js/microbe-animation.js"></script>
-  <script src="../assets/atlas/js/map-engine.js"></script>
-  <script src="../assets/atlas/js/atlas-v3.js"></script>
+  <link rel="stylesheet" href="assets/atlas/css/travels-shared.css">
+  <link rel="stylesheet" href="assets/atlas/css/atlas-v3.css">
+  <script src="assets/js/aurora-bg.js" defer></script>
+  <script src="assets/js/microbe-animation.js"></script>
+  <script src="assets/atlas/js/map-engine.js"></script>
+  <script src="assets/atlas/js/atlas-v3.js"></script>
 </head>
 <body data-auto-init-microbe data-microbe-obstacles=".panel" data-microbe-food-count="20"
       data-microbe-background-food-count="24" data-microbe-spawn-x="0.14" data-microbe-spawn-y="0.54">
@@ -24,17 +24,17 @@
   <canvas class="background-canvas" id="canvas"></canvas>
 
   <nav class="nav-container" aria-label="Site navigation">
-    <a href="../index.html" class="home-btn" aria-label="Home"><i class="fas fa-home"></i><span class="btn-label">Home</span></a>
+    <a href="index.html" class="home-btn" aria-label="Home"><i class="fas fa-home"></i><span class="btn-label">Home</span></a>
     <div class="nav-links">
-      <a href="../about.html" class="nav-link">About</a>
-      <a href="../research-experience.html" class="nav-link">Work</a>
-      <a href="../notes.html" class="nav-link active" aria-current="page">Notes</a>
+      <a href="about.html" class="nav-link active" aria-current="page">About</a>
+      <a href="research-experience.html" class="nav-link">Work</a>
+      <a href="notes.html" class="nav-link">Notes</a>
     </div>
   </nav>
 
   <main class="page-shell">
     <div class="crumb-row">
-      <span>&larr; <a class="accent-link" href="../notes.html">Notes</a> / Travel &amp; Photography</span>
+      <span>&larr; <a class="accent-link" href="about.html#non-work">About</a> / Travel &amp; Photography</span>
     </div>
 
     <section class="panel atlas-header-v3" style="border-left-color: var(--c-green);">
@@ -269,7 +269,7 @@
         mountMapAndStrip();
       });
 
-      A.loadHighResData('..').then(loaded => {
+      A.loadHighResData('.').then(loaded => {
         baseData = loaded;
         mountMapAndStrip();
         viewBtns.forEach(b => b.addEventListener('click', () => { viewBtns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); atlas.fitPreset(b.dataset.view); }));

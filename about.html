@@ -419,6 +419,22 @@
 
     .fun-card.wide { grid-column: 1 / -1; }
 
+    .fun-card-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .fun-card .card-cta {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tint, var(--c-blue));
+    }
+
+    .fun-card-link:hover .card-cta { text-decoration: underline; }
+
     /* --- Roles as compact chips --- */
     .roles { display: grid; gap: 10px; }
 
@@ -715,6 +731,12 @@
             <p>Love most things gaming, and a sucker for Fallout, or shoot 'em ups like Halo. Wort wort wort!!</p>
           </div>
 
+          <a href="travels.html" class="fun-card wide fun-card-link" style="--tint: var(--c-blue)">
+            <h3><i class="fas fa-earth-americas"></i> Travel &amp; photography</h3>
+            <p>Outside of science, love to travel and photography. Ideally a combo of both on some epic hikes, so got an atlas of them all.</p>
+            <span class="card-cta">Open atlas &rarr;</span>
+          </a>
+
           <!-- ================================================================
                ADD YOUR OWN HERE. Copy a .fun-card block and change the icon,
                heading and text. Set --tint to any of:
@@ -742,15 +764,36 @@
 
   <script>
     const tabs = Array.from(document.querySelectorAll('.tab'));
-    function select(tab) {
+    const hashMap = {
+      '#bio': 'tab-bio',
+      '#career': 'tab-career',
+      '#education': 'tab-edu',
+      '#roles': 'tab-roles',
+      '#non-work': 'tab-fun',
+      '#fun': 'tab-fun',
+    };
+
+    function select(tab, updateHash = false) {
       tabs.forEach(t => {
         const on = t === tab;
         t.setAttribute('aria-selected', on ? 'true' : 'false');
         document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
       });
+      if (updateHash && history.replaceState) {
+        const entry = Object.entries(hashMap).find(([, id]) => id === tab.id);
+        if (entry) history.replaceState(null, '', entry[0]);
+      }
     }
 
-    tabs.forEach(tab => tab.addEventListener('click', () => select(tab)));
+    function syncFromHash() {
+      const targetId = hashMap[window.location.hash.toLowerCase()];
+      const target = targetId && document.getElementById(targetId);
+      if (target) select(target, false);
+    }
+
+    tabs.forEach(tab => tab.addEventListener('click', () => select(tab, true)));
+    window.addEventListener('hashchange', syncFromHash);
+    syncFromHash();
 
     // Left/right arrows move between tabs, as expected of a tablist
     document.querySelector('.tabs').addEventListener('keydown', e => {
@@ -759,7 +802,7 @@
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
         next.focus();
-        select(next);
+        select(next, true);
         e.preventDefault();
       }
     });

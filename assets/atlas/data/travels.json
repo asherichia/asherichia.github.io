@@ -24,8 +24,8 @@
       "caption": "Bit of a flying visit - some incredible views, plus snow + Grand Canyon weren't two things I ever expected to say! Part of a spontaneous short week road trip (flew into Phoenix).",
       "photos": [
         {
-          "src": "../assets/atlas/photos/grand-canyon.jpg",
-          "thumb": "../assets/atlas/photos/grand-canyon-thumb.jpg",
+          "src": "assets/atlas/photos/grand-canyon.jpg",
+          "thumb": "assets/atlas/photos/grand-canyon-thumb.jpg",
           "alt": "Layered rock walls of the Grand Canyon",
           "objectPosition": "50% 45%"
         }
@@ -53,8 +53,8 @@
       "caption": "Felt like I was on a different planet. Highly recommend a sunrise tour into the reservation. Stayed at 'The View' hotel and watched shooting stars all night with the backdrop of Monument Valley... simply unreal. Easily a 10/10 place.",
       "photos": [
         {
-          "src": "../assets/atlas/photos/monument-valley.jpg",
-          "thumb": "../assets/atlas/photos/monument-valley-thumb.jpg",
+          "src": "assets/atlas/photos/monument-valley.jpg",
+          "thumb": "assets/atlas/photos/monument-valley-thumb.jpg",
           "alt": "Sunrise over Monument Valley from a red sandstone ledge",
           "objectPosition": "50% 11%"
         }
@@ -82,8 +82,8 @@
       "caption": "Up there with Yosemite for epic views. Angels Landing hike was a solid 9/10 and the entire canyon is so beautiful. Stayed at Zion Lodge too which was great. Didn't have time to do Observation Point... next time!",
       "photos": [
         {
-          "src": "../assets/atlas/photos/zion.jpg",
-          "thumb": "../assets/atlas/photos/zion-thumb.jpg",
+          "src": "assets/atlas/photos/zion.jpg",
+          "thumb": "assets/atlas/photos/zion-thumb.jpg",
           "alt": "Sunlit sandstone walls of Zion Canyon",
           "objectPosition": "50% 45%"
         }
@@ -111,8 +111,8 @@
       "caption": "Flying visit - wish I had time to do one of the wilderness hikes.",
       "photos": [
         {
-          "src": "../assets/atlas/photos/kolob-canyons.jpg",
-          "thumb": "../assets/atlas/photos/kolob-canyons-thumb.jpg",
+          "src": "assets/atlas/photos/kolob-canyons.jpg",
+          "thumb": "assets/atlas/photos/kolob-canyons-thumb.jpg",
           "alt": "Snow-dusted cliffs in Kolob Canyons",
           "objectPosition": "50% 58%"
         }
@@ -140,8 +140,8 @@
       "caption": "Am not a fan of Vegas...",
       "photos": [
         {
-          "src": "../assets/atlas/photos/las-vegas.jpg",
-          "thumb": "../assets/atlas/photos/las-vegas-thumb.jpg",
+          "src": "assets/atlas/photos/las-vegas.jpg",
+          "thumb": "assets/atlas/photos/las-vegas-thumb.jpg",
           "alt": "Las Vegas Strip at night showing Paris Las Vegas and Planet Hollywood",
           "objectPosition": "50% 42%"
         }
@@ -167,8 +167,8 @@
       "caption": "Pasta + history - what more is there to like?",
       "photos": [
         {
-          "src": "../assets/atlas/photos/rome.jpg",
-          "thumb": "../assets/atlas/photos/rome-thumb.jpg",
+          "src": "assets/atlas/photos/rome.jpg",
+          "thumb": "assets/atlas/photos/rome-thumb.jpg",
           "alt": "Colosseum arches in Rome against a clear blue sky",
           "objectPosition": "50% 52%"
         }
@@ -195,8 +195,8 @@
       "caption": "What a city and some great food. Much smaller than I thought.",
       "photos": [
         {
-          "src": "../assets/atlas/photos/chicago.jpg",
-          "thumb": "../assets/atlas/photos/chicago-thumb.jpg",
+          "src": "assets/atlas/photos/chicago.jpg",
+          "thumb": "assets/atlas/photos/chicago-thumb.jpg",
           "alt": "Chicago skyline reflected across Lincoln Park lagoon",
           "objectPosition": "50% 45%"
         }
@@ -221,8 +221,8 @@
       "caption": "Too wet for hikes, but quiet wandering in Oslo for a weekend. Think I prefer Copenhagen...",
       "photos": [
         {
-          "src": "../assets/atlas/photos/oslo.jpg",
-          "thumb": "../assets/atlas/photos/oslo-thumb.jpg",
+          "src": "assets/atlas/photos/oslo.jpg",
+          "thumb": "assets/atlas/photos/oslo-thumb.jpg",
           "alt": "Two-masted sailing ship on the water in Oslo",
           "objectPosition": "50% 50%"
         }
@@ -250,8 +250,8 @@
       "caption": "Pending caption",
       "photos": [
         {
-          "src": "../assets/atlas/photos/yosemite-2026-07.jpg",
-          "thumb": "../assets/atlas/photos/yosemite-2026-07-thumb.jpg",
+          "src": "assets/atlas/photos/yosemite-2026-07.jpg",
+          "thumb": "assets/atlas/photos/yosemite-2026-07-thumb.jpg",
           "alt": "Half Dome framed by pines along the Glacier Point trail in Yosemite",
           "objectPosition": "50% 50%"
         }
@@ -263,8 +263,8 @@
           "caption": "2nd time back and did a crazy hike: 10 hours x peak July weather x 40km = almost broke me. Did the Four Mile Trailhead > Glacier Point > Sentinel Dome > Taft Point > Dewey Point > Inspiration Point > South Valley Trail. Worth it all for the scenes.",
           "photos": [
             {
-              "src": "../assets/atlas/photos/yosemite-2026-07.jpg",
-              "thumb": "../assets/atlas/photos/yosemite-2026-07-thumb.jpg",
+              "src": "assets/atlas/photos/yosemite-2026-07.jpg",
+              "thumb": "assets/atlas/photos/yosemite-2026-07-thumb.jpg",
               "alt": "Half Dome framed by pines along the Glacier Point trail in Yosemite",
               "objectPosition": "50% 50%"
             }
@@ -274,8 +274,8 @@
           "caption": "Yosemite became one of my favourite places ever. Started on Mist Trail up to Nevada Fall and back down, followed by Upper Yosemite Falls trail. Cycling surrounded by granite cliffs and Half Dome peeking over the top = 10/10.",
           "photos": [
             {
-              "src": "../assets/atlas/photos/yosemite-2025-05.jpg",
-              "thumb": "../assets/atlas/photos/yosemite-2025-05-thumb.jpg",
+              "src": "assets/atlas/photos/yosemite-2025-05.jpg",
+              "thumb": "assets/atlas/photos/yosemite-2025-05-thumb.jpg",
               "alt": "Standing above Yosemite Valley with Half Dome towering behind",
               "objectPosition": "50% 42%"
             }
@@ -304,8 +304,8 @@
       "caption": "Pending caption",
       "photos": [
         {
-          "src": "../assets/atlas/photos/san-francisco-2026-07.jpg",
-          "thumb": "../assets/atlas/photos/san-francisco-2026-07-thumb.jpg",
+          "src": "assets/atlas/photos/san-francisco-2026-07.jpg",
+          "thumb": "assets/atlas/photos/san-francisco-2026-07-thumb.jpg",
           "alt": "Selfie outside the Google sign at the Googleplex in Mountain View",
           "objectPosition": "50% 55%"
         }
@@ -317,8 +317,8 @@
           "caption": "Visit with work so not much time for tourist stuff. Got my Mountain View / Googleplex photo though!",
           "photos": [
             {
-              "src": "../assets/atlas/photos/san-francisco-2026-07.jpg",
-              "thumb": "../assets/atlas/photos/san-francisco-2026-07-thumb.jpg",
+              "src": "assets/atlas/photos/san-francisco-2026-07.jpg",
+              "thumb": "assets/atlas/photos/san-francisco-2026-07-thumb.jpg",
               "alt": "Selfie outside the Google sign at the Googleplex in Mountain View",
               "objectPosition": "50% 55%"
             }
@@ -328,8 +328,8 @@
           "caption": "Crammed so much in and became a top favourite city. Some sketchy places, but overall felt pretty safe. Alcatraz was unexpectedly my favourite part.",
           "photos": [
             {
-              "src": "../assets/atlas/photos/san-francisco-2025-05.jpg",
-              "thumb": "../assets/atlas/photos/san-francisco-2025-05-thumb.jpg",
+              "src": "assets/atlas/photos/san-francisco-2025-05.jpg",
+              "thumb": "assets/atlas/photos/san-francisco-2025-05-thumb.jpg",
               "alt": "Smiling in front of the Golden Gate Bridge in San Francisco",
               "objectPosition": "50% 58%"
             }
@@ -355,8 +355,8 @@
       "caption": "Original plan was just Zugspitze, but weather had different ideas. Did the Eibsee loops and finally went up Zugspitze and got ~30s of clear skies.",
       "photos": [
         {
-          "src": "../assets/atlas/photos/zugspitze.jpg",
-          "thumb": "../assets/atlas/photos/zugspitze-thumb.jpg",
+          "src": "assets/atlas/photos/zugspitze.jpg",
+          "thumb": "assets/atlas/photos/zugspitze-thumb.jpg",
           "alt": "Zugspitze peaks reflected across calm Eibsee water",
           "objectPosition": "50% 50%"
         }
@@ -384,8 +384,8 @@
       "caption": "Pending caption",
       "photos": [
         {
-          "src": "../assets/atlas/photos/nyc-2022-06.jpg",
-          "thumb": "../assets/atlas/photos/nyc-2022-06-thumb.jpg",
+          "src": "assets/atlas/photos/nyc-2022-06.jpg",
+          "thumb": "assets/atlas/photos/nyc-2022-06-thumb.jpg",
           "alt": "Empire State Building and Manhattan skyline under a clear blue sky",
           "objectPosition": "50% 45%"
         }
@@ -410,8 +410,8 @@
       "caption": "Part of ECCMID, but lots of beers and catch ups. Great city and very friendly people.",
       "photos": [
         {
-          "src": "../assets/atlas/photos/munich.jpg",
-          "thumb": "../assets/atlas/photos/munich-thumb.jpg",
+          "src": "assets/atlas/photos/munich.jpg",
+          "thumb": "assets/atlas/photos/munich-thumb.jpg",
           "alt": "Neues Rathaus clock tower in Munich at golden hour",
           "objectPosition": "50% 40%"
         }
@@ -438,8 +438,8 @@
       "caption": "Pending caption",
       "photos": [
         {
-          "src": "../assets/atlas/photos/glasgow-2026-05.jpg",
-          "thumb": "../assets/atlas/photos/glasgow-2026-05-thumb.jpg",
+          "src": "assets/atlas/photos/glasgow-2026-05.jpg",
+          "thumb": "assets/atlas/photos/glasgow-2026-05-thumb.jpg",
           "alt": "University of Glasgow Gilbert Scott Building tower",
           "objectPosition": "50% 45%"
         }
@@ -451,8 +451,8 @@
           "caption": "Flying visit - miserable weather over the weekend. Food scene still up there as some of the best. Sugo is 10/10.",
           "photos": [
             {
-              "src": "../assets/atlas/photos/glasgow-2026-05.jpg",
-              "thumb": "../assets/atlas/photos/glasgow-2026-05-thumb.jpg",
+              "src": "assets/atlas/photos/glasgow-2026-05.jpg",
+              "thumb": "assets/atlas/photos/glasgow-2026-05-thumb.jpg",
               "alt": "University of Glasgow Gilbert Scott Building tower",
               "objectPosition": "50% 45%"
             }
@@ -462,8 +462,8 @@
         "2023-11": {
           "photos": [
             {
-              "src": "../assets/atlas/photos/glasgow-2023-11.jpg",
-              "thumb": "../assets/atlas/photos/glasgow-2023-11-thumb.jpg",
+              "src": "assets/atlas/photos/glasgow-2023-11.jpg",
+              "thumb": "assets/atlas/photos/glasgow-2023-11-thumb.jpg",
               "alt": "Vaulted Gothic stone arches of the University of Glasgow Cloisters",
               "objectPosition": "50% 48%"
             }
@@ -490,8 +490,8 @@
       "caption": "Pending caption",
       "photos": [
         {
-          "src": "../assets/atlas/photos/edinburgh-2026-05.jpg",
-          "thumb": "../assets/atlas/photos/edinburgh-2026-05-thumb.jpg",
+          "src": "assets/atlas/photos/edinburgh-2026-05.jpg",
+          "thumb": "assets/atlas/photos/edinburgh-2026-05-thumb.jpg",
           "alt": "Hiking below Arthur's Seat in Edinburgh",
           "objectPosition": "50% 62%"
         }
@@ -503,8 +503,8 @@
           "caption": "The usual, city wandering and Arthur's Seat.",
           "photos": [
             {
-              "src": "../assets/atlas/photos/edinburgh-2026-05.jpg",
-              "thumb": "../assets/atlas/photos/edinburgh-2026-05-thumb.jpg",
+              "src": "assets/atlas/photos/edinburgh-2026-05.jpg",
+              "thumb": "assets/atlas/photos/edinburgh-2026-05-thumb.jpg",
               "alt": "Hiking below Arthur's Seat in Edinburgh",
               "objectPosition": "50% 62%"
             }
@@ -514,8 +514,8 @@
         "2024-04": {
           "photos": [
             {
-              "src": "../assets/atlas/photos/edinburgh-2024-04.jpg",
-              "thumb": "../assets/atlas/photos/edinburgh-2024-04-thumb.jpg",
+              "src": "assets/atlas/photos/edinburgh-2024-04.jpg",
+              "thumb": "assets/atlas/photos/edinburgh-2024-04-thumb.jpg",
               "alt": "Smiling atop the green hillside overlooking Arthur's Seat in Edinburgh",
               "objectPosition": "50% 35%"
             }
@@ -544,8 +544,8 @@
       "caption": "Fell in love with Boston the moment I landed. The city, the walkable routes... and the people. Mixed bag about food, though think I chose the wrong places most of the time.",
       "photos": [
         {
-          "src": "../assets/atlas/photos/boston.jpg",
-          "thumb": "../assets/atlas/photos/boston-thumb.jpg",
+          "src": "assets/atlas/photos/boston.jpg",
+          "thumb": "assets/atlas/photos/boston-thumb.jpg",
           "alt": "Massachusetts State House golden dome and statue in Boston",
           "objectPosition": "50% 42%"
         }
@@ -571,8 +571,8 @@
       "caption": "Flying visit again. Wasn't majorly drawn to anything and probably a one-off visit was enough.",
       "photos": [
         {
-          "src": "../assets/atlas/photos/cologne.jpg",
-          "thumb": "../assets/atlas/photos/cologne-thumb.jpg",
+          "src": "assets/atlas/photos/cologne.jpg",
+          "thumb": "assets/atlas/photos/cologne-thumb.jpg",
           "alt": "Twin Gothic spires of Cologne Cathedral",
           "objectPosition": "50% 35%"
         }
@@ -597,8 +597,8 @@
       "caption": "Frites for days. Some great beer too.",
       "photos": [
         {
-          "src": "../assets/atlas/photos/brussels.jpg",
-          "thumb": "../assets/atlas/photos/brussels-thumb.jpg",
+          "src": "assets/atlas/photos/brussels.jpg",
+          "thumb": "assets/atlas/photos/brussels-thumb.jpg",
           "alt": "Town Hall spire on Grand-Place in Brussels",
           "objectPosition": "50% 40%"
         }
@@ -623,8 +623,8 @@
       "caption": "An unexpected gem. Sunrise from the top near one of the towers was one of my top highlights from 2026. The only downside was that the cable car was down for maintenance, so lots of steps... and I mean lots.",
       "photos": [
         {
-          "src": "../assets/atlas/photos/san-marino.jpg",
-          "thumb": "../assets/atlas/photos/san-marino-thumb.jpg",
+          "src": "assets/atlas/photos/san-marino.jpg",
+          "thumb": "assets/atlas/photos/san-marino-thumb.jpg",
           "alt": "Selfie on the ridge below Guaita Tower in San Marino",
           "objectPosition": "50% 40%"
         }
@@ -650,8 +650,8 @@
       "caption": "The Leaning Tower of Pisa, and... nothing else...?",
       "photos": [
         {
-          "src": "../assets/atlas/photos/pisa.jpg",
-          "thumb": "../assets/atlas/photos/pisa-thumb.jpg",
+          "src": "assets/atlas/photos/pisa.jpg",
+          "thumb": "assets/atlas/photos/pisa-thumb.jpg",
           "alt": "Playful pose beside the Leaning Tower of Pisa",
           "objectPosition": "50% 62%"
         }
@@ -677,8 +677,8 @@
       "caption": "Up there as one of the most beautiful cities I've been to. The narrow streets, the museums, the sights, the food. Had everything and was overall a top spot.",
       "photos": [
         {
-          "src": "../assets/atlas/photos/florence.jpg",
-          "thumb": "../assets/atlas/photos/florence-thumb.jpg",
+          "src": "assets/atlas/photos/florence.jpg",
+          "thumb": "assets/atlas/photos/florence-thumb.jpg",
           "alt": "Florence Duomo dome and Giotto campanile above tiled rooftops",
           "objectPosition": "50% 52%"
         }
@@ -704,8 +704,8 @@
       "caption": "Food was epic and prices were crazy cheap. One of the most chill cities I've been to.",
       "photos": [
         {
-          "src": "../assets/atlas/photos/bologna.jpg",
-          "thumb": "../assets/atlas/photos/bologna-thumb.jpg",
+          "src": "assets/atlas/photos/bologna.jpg",
+          "thumb": "assets/atlas/photos/bologna-thumb.jpg",
           "alt": "The Two Towers of Bologna looking up against a pale sky",
           "objectPosition": "50% 38%"
         }
@@ -732,8 +732,8 @@
       "caption": "Pending caption",
       "photos": [
         {
-          "src": "../assets/atlas/photos/paris-2026-01.jpg",
-          "thumb": "../assets/atlas/photos/paris-2026-01-thumb.jpg",
+          "src": "assets/atlas/photos/paris-2026-01.jpg",
+          "thumb": "assets/atlas/photos/paris-2026-01-thumb.jpg",
           "alt": "Golden illuminated iron lattice of the Eiffel Tower at night",
           "objectPosition": "50% 48%"
         }
@@ -745,8 +745,8 @@
           "caption": "Last time I went was 2016 and I hated every second. This time, loved it all. Not sure if it changed much in 10 years, but I loved it. January weather wasn't too bad either.",
           "photos": [
             {
-              "src": "../assets/atlas/photos/paris-2026-01.jpg",
-              "thumb": "../assets/atlas/photos/paris-2026-01-thumb.jpg",
+              "src": "assets/atlas/photos/paris-2026-01.jpg",
+              "thumb": "assets/atlas/photos/paris-2026-01-thumb.jpg",
               "alt": "Golden illuminated iron lattice of the Eiffel Tower at night",
               "objectPosition": "50% 48%"
             }
@@ -755,8 +755,8 @@
         "2016-09": {
           "photos": [
             {
-              "src": "../assets/atlas/photos/paris-2016-09.jpg",
-              "thumb": "../assets/atlas/photos/paris-2016-09-thumb.jpg",
+              "src": "assets/atlas/photos/paris-2016-09.jpg",
+              "thumb": "assets/atlas/photos/paris-2016-09-thumb.jpg",
               "alt": "Black-and-white view of the glass Louvre Pyramid and Palais du Louvre in Paris",
               "objectPosition": "50% 42%"
             }
@@ -782,8 +782,8 @@
       "caption": "Place feels surreal. To land on an island in the middle of the sea and see nothing else but sea. Did not want to come back to work in January.",
       "photos": [
         {
-          "src": "../assets/atlas/photos/maldives.jpg",
-          "thumb": "../assets/atlas/photos/maldives-thumb.jpg",
+          "src": "assets/atlas/photos/maldives.jpg",
+          "thumb": "assets/atlas/photos/maldives-thumb.jpg",
           "alt": "Palm tree with hanging swing over turquoise water in the Maldives",
           "objectPosition": "50% 45%"
         }
@@ -808,8 +808,8 @@
       "caption": "Fell in love with Singapore. Way more outdoor things than originally thought. Highly recommend cycling across South Shore. MacRitchie Nature Trail and Petaling Boardwalk were also really fun - Komodo dragons and monkeys everywhere!",
       "photos": [
         {
-          "src": "../assets/atlas/photos/singapore.jpg",
-          "thumb": "../assets/atlas/photos/singapore-thumb.jpg",
+          "src": "assets/atlas/photos/singapore.jpg",
+          "thumb": "assets/atlas/photos/singapore-thumb.jpg",
           "alt": "Illuminated Supertrees at Gardens by the Bay in Singapore at night",
           "objectPosition": "50% 46%"
         }
@@ -835,8 +835,8 @@
       "caption": "Meh? City was great, but felt more like a food + shopping type of city. Batu Caves was cool, but feared for my camera and phone (and life?) with some of the temple monkeys!",
       "photos": [
         {
-          "src": "../assets/atlas/photos/kuala-lumpur.jpg",
-          "thumb": "../assets/atlas/photos/kuala-lumpur-thumb.jpg",
+          "src": "assets/atlas/photos/kuala-lumpur.jpg",
+          "thumb": "assets/atlas/photos/kuala-lumpur-thumb.jpg",
           "alt": "Macaque monkey in front of the colourful Batu Caves stairs in Kuala Lumpur",
           "objectPosition": "50% 38%"
         }
@@ -862,8 +862,8 @@
       "caption": "Saw some sights here that put me off, but did have some of the best Indian food of my life.",
       "photos": [
         {
-          "src": "../assets/atlas/photos/bengaluru.jpg",
-          "thumb": "../assets/atlas/photos/bengaluru-thumb.jpg",
+          "src": "assets/atlas/photos/bengaluru.jpg",
+          "thumb": "assets/atlas/photos/bengaluru-thumb.jpg",
           "alt": "Black kite perched on a CCTV camera pole in Bengaluru",
           "objectPosition": "50% 42%"
         }
@@ -890,8 +890,8 @@
       "caption": "Pending caption",
       "photos": [
         {
-          "src": "../assets/atlas/photos/lisbon-2025-06.jpg",
-          "thumb": "../assets/atlas/photos/lisbon-2025-06-thumb.jpg",
+          "src": "assets/atlas/photos/lisbon-2025-06.jpg",
+          "thumb": "assets/atlas/photos/lisbon-2025-06-thumb.jpg",
           "alt": "Looking up from the bottom of the spiral Initiation Well at Quinta da Regaleira in Sintra",
           "objectPosition": "50% 12%"
         }
@@ -903,8 +903,8 @@
           "caption": "As always, Lisbon is great. Sintra was really worth the trek too.",
           "photos": [
             {
-              "src": "../assets/atlas/photos/lisbon-2025-06.jpg",
-              "thumb": "../assets/atlas/photos/lisbon-2025-06-thumb.jpg",
+              "src": "assets/atlas/photos/lisbon-2025-06.jpg",
+              "thumb": "assets/atlas/photos/lisbon-2025-06-thumb.jpg",
               "alt": "Looking up from the bottom of the spiral Initiation Well at Quinta da Regaleira in Sintra",
               "objectPosition": "50% 12%"
             }
@@ -913,8 +913,8 @@
         "2022-04": {
           "photos": [
             {
-              "src": "../assets/atlas/photos/lisbon-2022-04.jpg",
-              "thumb": "../assets/atlas/photos/lisbon-2022-04-thumb.jpg",
+              "src": "assets/atlas/photos/lisbon-2022-04.jpg",
+              "thumb": "assets/atlas/photos/lisbon-2022-04-thumb.jpg",
               "alt": "Cobblestone street in Lisbon with a flower-basket bicycle mounted on the wall",
               "objectPosition": "50% 40%"
             }
@@ -942,8 +942,8 @@
       "caption": "Where fun goes to die? Theme parks + beaches, but think we went the wrong time of year. Was like a graveyard and everywhere closed!",
       "photos": [
         {
-          "src": "../assets/atlas/photos/santa-cruz.jpg",
-          "thumb": "../assets/atlas/photos/santa-cruz-thumb.jpg",
+          "src": "assets/atlas/photos/santa-cruz.jpg",
+          "thumb": "assets/atlas/photos/santa-cruz-thumb.jpg",
           "alt": "Coastal cliffs, crashing waves, and sandy cove in Santa Cruz",
           "objectPosition": "50% 40%"
         }
@@ -971,8 +971,8 @@
       "caption": "Pictures do not do it justice, just the sheer size of the trees. Was in awe.",
       "photos": [
         {
-          "src": "../assets/atlas/photos/mariposa-grove.jpg",
-          "thumb": "../assets/atlas/photos/mariposa-grove-thumb.jpg",
+          "src": "assets/atlas/photos/mariposa-grove.jpg",
+          "thumb": "assets/atlas/photos/mariposa-grove-thumb.jpg",
           "alt": "Towering giant sequoia tree with fire scar in Mariposa Grove",
           "objectPosition": "50% 72%"
         }
@@ -998,8 +998,8 @@
       "caption": "Small, short and sweet. Too many stag parties...",
       "photos": [
         {
-          "src": "../assets/atlas/photos/krakow.jpg",
-          "thumb": "../assets/atlas/photos/krakow-thumb.jpg",
+          "src": "assets/atlas/photos/krakow.jpg",
+          "thumb": "assets/atlas/photos/krakow-thumb.jpg",
           "alt": "Kraków Town Hall Tower in Main Market Square at dusk",
           "objectPosition": "50% 42%"
         }
@@ -1025,8 +1025,8 @@
       "caption": "Meh? Museums were great though.",
       "photos": [
         {
-          "src": "../assets/atlas/photos/vienna.jpg",
-          "thumb": "../assets/atlas/photos/vienna-thumb.jpg",
+          "src": "assets/atlas/photos/vienna.jpg",
+          "thumb": "assets/atlas/photos/vienna-thumb.jpg",
           "alt": "Grand marble staircase and ceiling fresco at Kunsthistorisches Museum in Vienna",
           "objectPosition": "50% 55%"
         }
@@ -1053,8 +1053,8 @@
       "caption": "Pending caption",
       "photos": [
         {
-          "src": "../assets/atlas/photos/tokyo-2024-12.jpg",
-          "thumb": "../assets/atlas/photos/tokyo-2024-12-thumb.jpg",
+          "src": "assets/atlas/photos/tokyo-2024-12.jpg",
+          "thumb": "assets/atlas/photos/tokyo-2024-12-thumb.jpg",
           "alt": "Neon signs and Hotel Gracery Godzilla head along Kabukicho Godzilla Road in Tokyo",
           "objectPosition": "50% 35%"
         }
@@ -1066,8 +1066,8 @@
           "caption": "Almost legit died of flu (lol), but never a quiet moment and food always 10/10.",
           "photos": [
             {
-              "src": "../assets/atlas/photos/tokyo-2024-12.jpg",
-              "thumb": "../assets/atlas/photos/tokyo-2024-12-thumb.jpg",
+              "src": "assets/atlas/photos/tokyo-2024-12.jpg",
+              "thumb": "assets/atlas/photos/tokyo-2024-12-thumb.jpg",
               "alt": "Neon signs and Hotel Gracery Godzilla head along Kabukicho Godzilla Road in Tokyo",
               "objectPosition": "50% 35%"
             }
@@ -1076,8 +1076,8 @@
         "2023-06": {
           "photos": [
             {
-              "src": "../assets/atlas/photos/tokyo-2023-06.jpg",
-              "thumb": "../assets/atlas/photos/tokyo-2023-06-thumb.jpg",
+              "src": "assets/atlas/photos/tokyo-2023-06.jpg",
+              "thumb": "assets/atlas/photos/tokyo-2023-06-thumb.jpg",
               "alt": "Red-and-white Tokyo Tower rising into a blue sky",
               "objectPosition": "50% 62%"
             }
@@ -1088,8 +1088,8 @@
         "2019-12": {
           "photos": [
             {
-              "src": "../assets/atlas/photos/tokyo-2019-12.jpg",
-              "thumb": "../assets/atlas/photos/tokyo-2019-12-thumb.jpg",
+              "src": "assets/atlas/photos/tokyo-2019-12.jpg",
+              "thumb": "assets/atlas/photos/tokyo-2019-12-thumb.jpg",
               "alt": "Neon signs and pedestrians crossing an intersection in Akihabara, Tokyo at night",
               "objectPosition": "50% 55%"
             }
@@ -1116,8 +1116,8 @@
       "caption": "Pending caption",
       "photos": [
         {
-          "src": "../assets/atlas/photos/fujikawaguchiko-2024-12.jpg",
-          "thumb": "../assets/atlas/photos/fujikawaguchiko-2024-12-thumb.jpg",
+          "src": "assets/atlas/photos/fujikawaguchiko-2024-12.jpg",
+          "thumb": "assets/atlas/photos/fujikawaguchiko-2024-12-thumb.jpg",
           "alt": "Snow-capped Mount Fuji framed by autumn foliage above Lake Kawaguchiko",
           "objectPosition": "50% 40%"
         }
@@ -1129,8 +1129,8 @@
           "caption": "Might actually be my most favourite place. Hiked up from Arakurayama Sengen Park through to Shimoyama and back down into North Kawaguchiko. Views everywhere and never got bored. Sunset and sunrise looking out at Mt Fuji is still one of the best things I've seen. Plus, Fuji-Q Highland had some absolutely epic rollercoasters.",
           "photos": [
             {
-              "src": "../assets/atlas/photos/fujikawaguchiko-2024-12.jpg",
-              "thumb": "../assets/atlas/photos/fujikawaguchiko-2024-12-thumb.jpg",
+              "src": "assets/atlas/photos/fujikawaguchiko-2024-12.jpg",
+              "thumb": "assets/atlas/photos/fujikawaguchiko-2024-12-thumb.jpg",
               "alt": "Snow-capped Mount Fuji framed by autumn foliage above Lake Kawaguchiko",
               "objectPosition": "50% 40%"
             }
@@ -1139,8 +1139,8 @@
         "2019-12": {
           "photos": [
             {
-              "src": "../assets/atlas/photos/fujikawaguchiko-2019-12.jpg",
-              "thumb": "../assets/atlas/photos/fujikawaguchiko-2019-12-thumb.jpg",
+              "src": "assets/atlas/photos/fujikawaguchiko-2019-12.jpg",
+              "thumb": "assets/atlas/photos/fujikawaguchiko-2019-12-thumb.jpg",
               "alt": "Snow-capped Mount Fuji emerging through golden clouds above Fujikawaguchiko",
               "objectPosition": "50% 52%"
             }
@@ -1168,8 +1168,8 @@
       "caption": "Was on my own, so didn't get the full experience. But the swamp outing (and ranges...) were really fun.",
       "photos": [
         {
-          "src": "../assets/atlas/photos/new-orleans.jpg",
-          "thumb": "../assets/atlas/photos/new-orleans-thumb.jpg",
+          "src": "assets/atlas/photos/new-orleans.jpg",
+          "thumb": "assets/atlas/photos/new-orleans-thumb.jpg",
           "alt": "Spanish moss cypress trees reflected in a Louisiana swamp at golden hour",
           "objectPosition": "50% 50%"
         }
@@ -1195,8 +1195,8 @@
       "caption": "Pending caption",
       "photos": [
         {
-          "src": "../assets/atlas/photos/copenhagen-2024-05.jpg",
-          "thumb": "../assets/atlas/photos/copenhagen-2024-05-thumb.jpg",
+          "src": "assets/atlas/photos/copenhagen-2024-05.jpg",
+          "thumb": "assets/atlas/photos/copenhagen-2024-05-thumb.jpg",
           "alt": "Smiling along the colourful waterfront and sailboats of Nyhavn in Copenhagen",
           "objectPosition": "50% 58%"
         }
@@ -1208,8 +1208,8 @@
           "caption": "Home of LEGO, so obviously loved it. Easily one of my favourite European cities! Plus found my favourite pub in the world.",
           "photos": [
             {
-              "src": "../assets/atlas/photos/copenhagen-2024-05.jpg",
-              "thumb": "../assets/atlas/photos/copenhagen-2024-05-thumb.jpg",
+              "src": "assets/atlas/photos/copenhagen-2024-05.jpg",
+              "thumb": "assets/atlas/photos/copenhagen-2024-05-thumb.jpg",
               "alt": "Smiling along the colourful waterfront and sailboats of Nyhavn in Copenhagen",
               "objectPosition": "50% 58%"
             }
@@ -1218,8 +1218,8 @@
         "2023-04": {
           "photos": [
             {
-              "src": "../assets/atlas/photos/copenhagen-2023-04.jpg",
-              "thumb": "../assets/atlas/photos/copenhagen-2023-04-thumb.jpg",
+              "src": "assets/atlas/photos/copenhagen-2023-04.jpg",
+              "thumb": "assets/atlas/photos/copenhagen-2023-04-thumb.jpg",
               "alt": "Copper spire of Nikolaj Kunsthal rising above Copenhagen rooftops",
               "objectPosition": "50% 42%"
             }
@@ -1245,8 +1245,8 @@
       "caption": "Actually didn't enjoy...",
       "photos": [
         {
-          "src": "../assets/atlas/photos/barcelona.jpg",
-          "thumb": "../assets/atlas/photos/barcelona-thumb.jpg",
+          "src": "assets/atlas/photos/barcelona.jpg",
+          "thumb": "assets/atlas/photos/barcelona-thumb.jpg",
           "alt": "Narrow greenery-draped street in Barcelona's Gothic Quarter",
           "objectPosition": "50% 50%"
         }
@@ -1272,8 +1272,8 @@
       "caption": "Felt like true tropical island. Kayaking from our hotel to secluded beaches was top class",
       "photos": [
         {
-          "src": "../assets/atlas/photos/antigua.jpg",
-          "thumb": "../assets/atlas/photos/antigua-thumb.jpg",
+          "src": "assets/atlas/photos/antigua.jpg",
+          "thumb": "assets/atlas/photos/antigua-thumb.jpg",
           "alt": "Turquoise water splashing onto a quiet white-sand cove in Antigua",
           "objectPosition": "50% 50%"
         }
@@ -1299,8 +1299,8 @@
       "caption": "Pending caption",
       "photos": [
         {
-          "src": "../assets/atlas/photos/amsterdam-2023-11.jpg",
-          "thumb": "../assets/atlas/photos/amsterdam-2023-11-thumb.jpg",
+          "src": "assets/atlas/photos/amsterdam-2023-11.jpg",
+          "thumb": "assets/atlas/photos/amsterdam-2023-11-thumb.jpg",
           "alt": "Sitting on the giant tardigrade statue at Micropia in Amsterdam",
           "objectPosition": "50% 36%"
         }
@@ -1311,8 +1311,8 @@
         "2023-11": {
           "photos": [
             {
-              "src": "../assets/atlas/photos/amsterdam-2023-11.jpg",
-              "thumb": "../assets/atlas/photos/amsterdam-2023-11-thumb.jpg",
+              "src": "assets/atlas/photos/amsterdam-2023-11.jpg",
+              "thumb": "assets/atlas/photos/amsterdam-2023-11-thumb.jpg",
               "alt": "Sitting on the giant tardigrade statue at Micropia in Amsterdam",
               "objectPosition": "50% 36%"
             }
@@ -1322,8 +1322,8 @@
         "2017-02": {
           "photos": [
             {
-              "src": "../assets/atlas/photos/amsterdam-2017-02.jpg",
-              "thumb": "../assets/atlas/photos/amsterdam-2017-02-thumb.jpg",
+              "src": "assets/atlas/photos/amsterdam-2017-02.jpg",
+              "thumb": "assets/atlas/photos/amsterdam-2017-02-thumb.jpg",
               "alt": "Backlit display wall of colourful agar petri-dish cultures at Micropia in Amsterdam",
               "objectPosition": "50% 50%"
             }
@@ -1349,8 +1349,8 @@
       "caption": "RIP my drone. Got hit by a lava eruption, slowly watched it sink to its death into the volcano...Lol. But seeing a real volcano up close (and walking around!) was bucket list item ticked",
       "photos": [
         {
-          "src": "../assets/atlas/photos/iceland-volcano.jpg",
-          "thumb": "../assets/atlas/photos/iceland-volcano-thumb.jpg",
+          "src": "assets/atlas/photos/iceland-volcano.jpg",
+          "thumb": "assets/atlas/photos/iceland-volcano-thumb.jpg",
           "alt": "Aerial view into the glowing lava crater and steam plume of Litli-Hrútur volcano in Iceland",
           "objectPosition": "50% 50%"
         }
@@ -1375,8 +1375,8 @@
       "caption": "Pending caption",
       "photos": [
         {
-          "src": "../assets/atlas/photos/osaka.jpg",
-          "thumb": "../assets/atlas/photos/osaka-thumb.jpg",
+          "src": "assets/atlas/photos/osaka.jpg",
+          "thumb": "assets/atlas/photos/osaka-thumb.jpg",
           "alt": "Osaka Castle reflected in a lush garden pond with stone lantern",
           "objectPosition": "50% 15%"
         }
@@ -1401,8 +1401,8 @@
       "caption": "Pending caption",
       "photos": [
         {
-          "src": "../assets/atlas/photos/nara.jpg",
-          "thumb": "../assets/atlas/photos/nara-thumb.jpg",
+          "src": "assets/atlas/photos/nara.jpg",
+          "thumb": "assets/atlas/photos/nara-thumb.jpg",
           "alt": "Sika deer resting on the grassy hillside of Mount Wakakusa overlooking Nara",
           "objectPosition": "50% 62%"
         }
@@ -1428,8 +1428,8 @@
       "caption": "Pending caption",
       "photos": [
         {
-          "src": "../assets/atlas/photos/kyoto.jpg",
-          "thumb": "../assets/atlas/photos/kyoto-thumb.jpg",
+          "src": "assets/atlas/photos/kyoto.jpg",
+          "thumb": "assets/atlas/photos/kyoto-thumb.jpg",
           "alt": "Hanging lantern along the vermilion torii gates of Fushimi Inari Shrine in Kyoto",
           "objectPosition": "50% 32%"
         }
@@ -1454,8 +1454,8 @@
       "caption": "Pending caption",
       "photos": [
         {
-          "src": "../assets/atlas/photos/istanbul.jpg",
-          "thumb": "../assets/atlas/photos/istanbul-thumb.jpg",
+          "src": "assets/atlas/photos/istanbul.jpg",
+          "thumb": "assets/atlas/photos/istanbul-thumb.jpg",
           "alt": "Illuminated ancient columns reflected in the water of the Basilica Cistern in Istanbul",
           "objectPosition": "50% 50%"
         }
@@ -1480,8 +1480,8 @@
       "caption": "We did SO much. Skogafoss, Sólheimajökull, Reynisfjara, Strokkur Geyser, Gullfoss, Urriðafoss, and Reykjadalur Hot Spring. But highlight was hiking on Falljökull glacier though just before sunset",
       "photos": [
         {
-          "src": "../assets/atlas/photos/iceland-south.jpg",
-          "thumb": "../assets/atlas/photos/iceland-south-thumb.jpg",
+          "src": "assets/atlas/photos/iceland-south.jpg",
+          "thumb": "assets/atlas/photos/iceland-south-thumb.jpg",
           "alt": "Aerial view of glacial tongue and ash-streaked icebergs in an Icelandic glacial lagoon",
           "objectPosition": "50% 50%"
         }
@@ -1506,8 +1506,8 @@
       "caption": "Weirdly, some of the best ramen of my life here?",
       "photos": [
         {
-          "src": "../assets/atlas/photos/reykjavik.jpg",
-          "thumb": "../assets/atlas/photos/reykjavik-thumb.jpg",
+          "src": "assets/atlas/photos/reykjavik.jpg",
+          "thumb": "assets/atlas/photos/reykjavik-thumb.jpg",
           "alt": "Green northern lights glowing above dark mountains near Reykjavík",
           "objectPosition": "50% 72%"
         }
@@ -1534,8 +1534,8 @@
       "caption": "Pending caption",
       "photos": [
         {
-          "src": "../assets/atlas/photos/washington-dc.jpg",
-          "thumb": "../assets/atlas/photos/washington-dc-thumb.jpg",
+          "src": "assets/atlas/photos/washington-dc.jpg",
+          "thumb": "assets/atlas/photos/washington-dc-thumb.jpg",
           "alt": "Aerial view of the White House and South Lawn in Washington, D.C.",
           "objectPosition": "50% 48%"
         }
@@ -1560,8 +1560,8 @@
       "caption": "Pending caption",
       "photos": [
         {
-          "src": "../assets/atlas/photos/belfast.jpg",
-          "thumb": "../assets/atlas/photos/belfast-thumb.jpg",
+          "src": "assets/atlas/photos/belfast.jpg",
+          "thumb": "assets/atlas/photos/belfast-thumb.jpg",
           "alt": "Belfast City Hall illuminated in purple and blue at night",
           "objectPosition": "50% 48%"
         }
@@ -1586,8 +1586,8 @@
       "caption": "Pending caption",
       "photos": [
         {
-          "src": "../assets/atlas/photos/berlin.jpg",
-          "thumb": "../assets/atlas/photos/berlin-thumb.jpg",
+          "src": "assets/atlas/photos/berlin.jpg",
+          "thumb": "assets/atlas/photos/berlin-thumb.jpg",
           "alt": "Beer stein at the Gendarmenmarkt Christmas Market in Berlin at twilight",
           "objectPosition": "50% 52%"
         }
